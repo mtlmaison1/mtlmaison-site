@@ -3,15 +3,16 @@
    cat: tops | bottoms | jackets | purses | shoes | accessories
    sub (accessories only): watches | belts | jewelry | wallets | sunglasses
    status: 'out' (optional) = not in stock. The site shows "Sold out · we can order it for you" and the piece can still be added to the cart as a special order.
-   photos: files in assets/items/, first one is the cover. Leave [] to show the category icon.
+   photos: files in assets/items/, first one is the cover. Add as many as you want (front, back, details, label...). Leave [] to show empty photo frames.
+   included: what comes with the piece, e.g. ['Dust bag', 'Original box', 'Receipt']. Leave it out to show "Ask us what comes with this piece".
 
    THE ENTRIES BELOW ARE SAMPLES FOR THE PREVIEW. Replace them with real pieces before launch. */
 window.MM_ITEMS = [
-  { id: 'MM-0001', brand: '[Brand]', name: 'Silk shirt', cat: 'tops', size: 'M', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
+  { id: 'MM-0001', included: ['[Garment bag]'], brand: '[Brand]', name: 'Silk shirt', cat: 'tops', size: 'M', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
   { id: 'MM-0002', brand: '[Brand]', name: 'Wool coat', cat: 'jackets', size: 'L', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
-  { id: 'MM-0003', brand: '[Brand]', name: 'Leather handbag', cat: 'purses', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
-  { id: 'MM-0004', brand: '[Brand]', name: 'Leather sneakers', cat: 'shoes', size: '9', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: false, status: 'out', photos: [] },
-  { id: 'MM-0005', brand: '[Brand]', name: 'Watch', cat: 'accessories', sub: 'watches', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
+  { id: 'MM-0003', included: ['[Dust bag]', '[Original box]', '[Strap]'], brand: '[Brand]', name: 'Leather handbag', cat: 'purses', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
+  { id: 'MM-0004', included: ['[Box]', '[Extra laces]'], brand: '[Brand]', name: 'Leather sneakers', cat: 'shoes', size: '9', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: false, status: 'out', photos: [] },
+  { id: 'MM-0005', included: ['[Box]', '[Warranty card]', '[Extra links]'], brand: '[Brand]', name: 'Watch', cat: 'accessories', sub: 'watches', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: true, photos: [] },
   { id: 'MM-0006', brand: '[Brand]', name: 'Tailored trousers', cat: 'bottoms', size: 'M', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: false, photos: [] },
   { id: 'MM-0007', brand: '[Brand]', name: 'Crossbody bag', cat: 'purses', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: false, photos: [] },
   { id: 'MM-0008', brand: '[Brand]', name: 'Sunglasses', cat: 'accessories', sub: 'sunglasses', size: 'One size', condition: '[Condition]', details: '[Colour · Material · Measurements]', isNew: false, photos: [] },
