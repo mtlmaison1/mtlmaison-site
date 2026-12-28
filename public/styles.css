@@ -644,29 +644,55 @@ main.enter{animation:pageIn .5s ease backwards}
 .ptag-in{display:inline-flex;zoom:.82;flex:none}
 .ptag-in .ptag-s{font-size:17px;letter-spacing:.08em}
 
-/* armoire v2: illustrated shelf, long accessories drawer, new / classics / sale drawers */
-.arm-shelf{gap:40px;align-items:flex-end}
-.arm-it{position:relative;display:block;color:var(--espresso);text-decoration:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .4s;z-index:1}
-.arm-it svg{display:block;overflow:visible}
-.arm-it:hover,.arm-it:focus-visible{transform:translateY(-8px);filter:drop-shadow(0 14px 12px rgba(42,30,23,.28))}
+/* armoire v3: garments hang from the rail, shelf labels sit on the shelf edge, drawers built into the wardrobe */
+.arm-shelf{height:160px;gap:56px;align-items:flex-end;padding-bottom:26px}
+.arm-shelf::after{height:26px;background:linear-gradient(180deg,#B37548,var(--caramel) 30%,#8A5230);box-shadow:0 6px 10px -6px rgba(42,30,23,.5)}
+.arm-it{position:relative;display:flex;flex-direction:column;align-items:center;color:var(--espresso);text-decoration:none;z-index:1}
+.arm-it svg{display:block;overflow:visible;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .4s}
+.arm-it:hover svg,.arm-it:focus-visible svg{transform:translateY(-8px);filter:drop-shadow(0 14px 12px rgba(42,30,23,.28))}
 .arm-it:focus-visible{outline:2px solid var(--caramel);outline-offset:4px}
-.arm-tip{position:absolute;left:50%;top:-34px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:4px 11px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--caramel);font-family:var(--serif);font-size:16px;white-space:nowrap}
-.arm-tip .pl{width:16px;height:16px;border-radius:50%;background:var(--caramel);color:var(--paper);font-family:var(--sans);font-size:12px;line-height:16px;text-align:center}
-.it-shoes .arm-tip{top:-26px}
-.arm-shelf .fold{margin-bottom:2px}
-.arm-row{top:176px;height:330px}
-.arm-acc{position:absolute;left:14px;right:14px;top:508px;height:66px;background:#140d08;z-index:2}
-.arm-acc .arm-front{flex-direction:row;gap:22px;background:linear-gradient(180deg,#34241a,#22170f 70%,#1b120c);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22;color:var(--caramel-l)}
-.arm-acc .acc-name{font-family:var(--serif);font-size:24px;letter-spacing:.14em;color:#E9C7A3;text-transform:uppercase}
-.arm-acc .acc-ico{display:inline-flex;gap:12px;color:#C98B5A}
-.arm-acc .acc-pull{width:150px;height:8px;border-radius:4px;background:linear-gradient(180deg,#E6C9A8,#A3643A);box-shadow:0 2px 3px rgba(0,0,0,.45)}
-.arm-acc .pill{background:var(--linen);color:var(--espresso)}
-.arm-acc:hover .arm-front,.arm-acc .arm-front:focus-visible{transform:translateY(8px);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22,0 14px 20px -12px rgba(0,0,0,.6)}
-.arm-acc.is-open .arm-front{transform:translateY(14px);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22,0 20px 26px -12px rgba(0,0,0,.6)}
-.arm-acc .arm-tray{left:80px;right:80px}
-.arm-plank{top:586px;height:14px}
-.arm-drawers{top:612px}
-.arm-front{gap:8px}
-.arm-front .plate{padding:7px 14px;font-size:20px}
+.arm-tip{position:absolute;left:50%;top:100%;margin-top:3px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:2px 10px;background:var(--paper);box-shadow:inset 0 0 0 1px #6E3F22,0 1px 2px rgba(42,30,23,.3);font-family:var(--serif);font-size:15px;line-height:18px;white-space:nowrap}
+.arm-tip .pl{width:14px;height:14px;border-radius:50%;background:var(--caramel);color:var(--paper);font-family:var(--sans);font-size:11px;line-height:14px;text-align:center}
+.arm-it:hover .arm-tip{background:var(--espresso);color:var(--linen)}
+.arm-shelf .fold{margin-bottom:0}
+.arm-rail{top:192px;height:8px;background:var(--muted);box-shadow:0 3px 4px -1px rgba(42,30,23,.35)}
+.arm-row{top:176px;height:320px}
+.arm-g{transform-origin:80px 20px}
+.arm-g>svg{position:absolute;left:0;top:0}
+.arm-g svg{filter:drop-shadow(0 12px 10px rgba(42,30,23,.22))}
+.arm-g:hover,.arm-g:focus-visible{transform:translateX(0) rotate(-3deg) scale(1.04);filter:none}
+.arm-g:hover svg{filter:drop-shadow(0 22px 16px rgba(42,30,23,.3))}
+.arm-label{bottom:96px}
+.arm-hint{bottom:72px}
+.arm-plank{top:498px;height:12px;background:linear-gradient(180deg,#B37548,var(--caramel) 40%,#8A5230)}
+.arm-carcass{position:absolute;left:0;right:0;top:510px;bottom:0;background:#1b120c;box-shadow:inset 0 8px 10px -6px rgba(0,0,0,.6)}
+.arm-acc{position:absolute;left:8px;right:8px;top:518px;height:64px;background:#0f0905;z-index:2}
+.arm-drawers{left:8px;right:8px;top:590px;bottom:8px;gap:8px}
+.arm-d{background:#0f0905}
+/* shared drawer front: raised and fielded panel, caramel inlay, bronze pull */
+.arm-front,.arm-acc .arm-front{gap:10px;background:linear-gradient(180deg,#3B291C,#2A1C13);color:#E9C7A3;box-shadow:inset 0 1px 0 rgba(233,199,163,.12),inset 0 -2px 0 rgba(0,0,0,.4);overflow:hidden}
+.arm-front::before{content:"";position:absolute;inset:9px;background:linear-gradient(180deg,#47321F,#2F2016);box-shadow:inset 1px 1px 0 rgba(233,199,163,.16),inset -1px -1px 0 rgba(0,0,0,.45),0 0 0 3px #24180F,0 0 0 4px rgba(233,199,163,.08);pointer-events:none}
+.arm-front::after{content:"";position:absolute;inset:15px;box-shadow:inset 0 0 0 1px rgba(201,139,90,.55);pointer-events:none}
+.arm-front>*{position:relative;z-index:1}
+.arm-front .plate{display:inline-flex;align-items:center;gap:8px;padding:0;background:none;box-shadow:none;border-radius:0;font-family:var(--serif);font-size:19px;letter-spacing:.16em;text-transform:uppercase;color:#E9C7A3;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.arm-front .plate .ico{color:#C98B5A}
+.arm-front .knob{width:64px;height:8px;border-radius:4px;background:linear-gradient(180deg,#9C8264,#4A3626);box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.arm-front .knob.long{width:170px}
+.arm-acc .arm-front{flex-direction:row;gap:28px}
+.arm-acc .arm-front::before{inset:7px}.arm-acc .arm-front::after{inset:12px}
+.arm-acc .plate{font-size:18px;letter-spacing:.22em}
+.arm-front .pill{display:none}
+.arm-d:hover .arm-front,.arm-front:focus-visible{transform:translateY(12px);box-shadow:inset 0 1px 0 rgba(233,199,163,.12),0 14px 18px -10px rgba(0,0,0,.7)}
+.arm-acc:hover .arm-front,.arm-acc .arm-front:focus-visible{transform:translateY(8px);box-shadow:inset 0 1px 0 rgba(233,199,163,.12),0 12px 16px -10px rgba(0,0,0,.7)}
+.arm-d.is-open .arm-front{transform:translateY(26px) scale(1.02);box-shadow:0 26px 30px -14px rgba(0,0,0,.75)}
+.arm-acc.is-open .arm-front{transform:translateY(14px)}
+.arm-acc .arm-tray{left:70px;right:70px}
+.arm-front:focus-visible{outline:2px solid var(--caramel);outline-offset:-4px}
+/* a gentle nudge right after the doors open, so people see the drawers move */
+@keyframes armNudge{0%,100%{transform:none}45%{transform:translateY(9px)}}
+.arm-sec.on .arm-d:not(.is-open):not(:hover) .arm-front{animation:armNudge .9s ease-in-out 2.3s 1 both}
+.arm-sec.on .arm-drawers .arm-d:nth-child(2):not(.is-open):not(:hover) .arm-front{animation-delay:2.5s}
+.arm-sec.on .arm-drawers .arm-d:nth-child(3):not(.is-open):not(:hover) .arm-front{animation-delay:2.7s}
+@media (prefers-reduced-motion:reduce){.arm-sec.on .arm-front{animation:none!important}}
 .arm-stage.pulled .arm-acc{opacity:.4}
 .new.sale{background:var(--caramel)}
