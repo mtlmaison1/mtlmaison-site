@@ -643,3 +643,30 @@ main.enter{animation:pageIn .5s ease backwards}
 .card .pname{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .ptag-in{display:inline-flex;zoom:.82;flex:none}
 .ptag-in .ptag-s{font-size:17px;letter-spacing:.08em}
+
+/* armoire v2: illustrated shelf, long accessories drawer, new / classics / sale drawers */
+.arm-shelf{gap:40px;align-items:flex-end}
+.arm-it{position:relative;display:block;color:var(--espresso);text-decoration:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1),filter .4s;z-index:1}
+.arm-it svg{display:block;overflow:visible}
+.arm-it:hover,.arm-it:focus-visible{transform:translateY(-8px);filter:drop-shadow(0 14px 12px rgba(42,30,23,.28))}
+.arm-it:focus-visible{outline:2px solid var(--caramel);outline-offset:4px}
+.arm-tip{position:absolute;left:50%;top:-34px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:4px 11px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--caramel);font-family:var(--serif);font-size:16px;white-space:nowrap}
+.arm-tip .pl{width:16px;height:16px;border-radius:50%;background:var(--caramel);color:var(--paper);font-family:var(--sans);font-size:12px;line-height:16px;text-align:center}
+.it-shoes .arm-tip{top:-26px}
+.arm-shelf .fold{margin-bottom:2px}
+.arm-row{top:176px;height:330px}
+.arm-acc{position:absolute;left:14px;right:14px;top:508px;height:66px;background:#140d08;z-index:2}
+.arm-acc .arm-front{flex-direction:row;gap:22px;background:linear-gradient(180deg,#34241a,#22170f 70%,#1b120c);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22;color:var(--caramel-l)}
+.arm-acc .acc-name{font-family:var(--serif);font-size:24px;letter-spacing:.14em;color:#E9C7A3;text-transform:uppercase}
+.arm-acc .acc-ico{display:inline-flex;gap:12px;color:#C98B5A}
+.arm-acc .acc-pull{width:150px;height:8px;border-radius:4px;background:linear-gradient(180deg,#E6C9A8,#A3643A);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.arm-acc .pill{background:var(--linen);color:var(--espresso)}
+.arm-acc:hover .arm-front,.arm-acc .arm-front:focus-visible{transform:translateY(8px);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22,0 14px 20px -12px rgba(0,0,0,.6)}
+.arm-acc.is-open .arm-front{transform:translateY(14px);box-shadow:inset 0 0 0 5px #22170f,inset 0 0 0 6px var(--caramel),inset 0 0 0 9px #22170f,inset 0 0 0 10px #6E3F22,0 20px 26px -12px rgba(0,0,0,.6)}
+.arm-acc .arm-tray{left:80px;right:80px}
+.arm-plank{top:586px;height:14px}
+.arm-drawers{top:612px}
+.arm-front{gap:8px}
+.arm-front .plate{padding:7px 14px;font-size:20px}
+.arm-stage.pulled .arm-acc{opacity:.4}
+.new.sale{background:var(--caramel)}
