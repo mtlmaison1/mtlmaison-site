@@ -24,7 +24,7 @@ var T = {
     visitT: 'Visit us in Montréal', visitP: 'By appointment only.', msgUs: 'Message us on Instagram',
     pieces: 'pieces', piece: 'piece', priceReq: 'Price on request', askPiece: 'Ask about this piece', askAllFav: 'Ask about all favourites',
     save: 'Save to favourites', saved: 'Saved to favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites',
-    sort: 'Sort', sortNew: 'Newest', sortAz: 'Name A–Z', size: 'Size', allSizes: 'All sizes',
+    sort: 'Sort', sortNew: 'Newest', sortAz: 'Name A–Z', size: 'Size', allSizes: 'All sizes', lvlLbl: 'Price', lvlAll: 'All prices', lvlWord: ['Lower price range', 'Middle price range', 'Higher price range'], lvlNote: '$ to $$$ gives you an idea of the price. Ask us and we reply with the exact price.', lvlMore: 'How it works',
     brand: 'Brand', condition: 'Condition', ref: 'Reference', category: 'Category', details: 'Details',
     byAppt: 'Viewing is by appointment. Prices are shared when you ask. There is no online checkout.',
     noPieces: 'No pieces here yet.', noPiecesP: 'New pieces arrive often. Tell us what you are looking for.', clear: 'Clear filters',
@@ -69,7 +69,7 @@ var T = {
     visitT: 'Venez nous voir à Montréal', visitP: 'Sur rendez-vous seulement.', msgUs: 'Écrivez-nous sur Instagram',
     pieces: 'pièces', piece: 'pièce', priceReq: 'Prix sur demande', askPiece: 'Demander cette pièce', askAllFav: 'Demander tous mes favoris',
     save: 'Ajouter aux favoris', saved: 'Dans vos favoris', addFav: 'Ajouter aux favoris', removeFav: 'Retirer des favoris',
-    sort: 'Trier', sortNew: 'Plus récent', sortAz: 'Nom A–Z', size: 'Taille', allSizes: 'Toutes les tailles',
+    sort: 'Trier', sortNew: 'Plus récent', sortAz: 'Nom A–Z', size: 'Taille', allSizes: 'Toutes les tailles', lvlLbl: 'Prix', lvlAll: 'Tous les prix', lvlWord: ['Gamme de prix plus basse', 'Gamme de prix moyenne', 'Gamme de prix plus élevée'], lvlNote: 'De $ à $$$ : une idée du prix. Demandez-nous et nous répondons avec le prix exact.', lvlMore: 'Comment ça marche',
     brand: 'Marque', condition: 'État', ref: 'Référence', category: 'Catégorie', details: 'Détails',
     byAppt: 'Les visites se font sur rendez-vous. Les prix sont donnés sur demande. Il n’y a pas de paiement en ligne.',
     noPieces: 'Aucune pièce pour l’instant.', noPiecesP: 'De nouvelles pièces arrivent souvent. Dites-nous ce que vous cherchez.', clear: 'Effacer les filtres',
@@ -308,6 +308,8 @@ var T4 = {
   }
 };
 ['en', 'fr'].forEach(function (l) { for (var k in T4[l]) T[l][k] = T4[l][k]; T[l].faq = T[l].faq.concat([T4[l].faqOut]); });
+T.en.faq.splice(1, 0, ['What do the $ signs mean?', 'They give you an idea of the price before you ask. $ is our lower price range, $$ the middle and $$$ the higher range. Send a request and we reply with the exact price.']);
+T.fr.faq.splice(1, 0, ['Que veulent dire les signes $?', 'Ils donnent une idée du prix avant de demander. $ correspond à notre gamme de prix plus basse, $$ à la gamme moyenne et $$$ à la plus élevée. Envoyez une demande et nous répondons avec le prix exact.']);
 function isOut(it) { return it && it.status === 'out'; }
 function toggleCart(id) { var i = cart.indexOf(id); if (i > -1) cart.splice(i, 1); else cart.push(id); saveCart(); }
 function toggleFav(id) { var i = favs.indexOf(id); if (i > -1) favs.splice(i, 1); else favs.push(id); store('mm_favs', JSON.stringify(favs)); }
@@ -331,9 +333,26 @@ function photoOf(it, big) {
   if (it.photos && it.photos[0]) return '<img src="assets/items/' + esc(it.photos[0]) + '" alt="' + esc(it.brand + ' ' + it.name) + '" loading="lazy">';
   return '<span style="color:var(--caramel)">' + ico(it.sub || it.cat, big ? 120 : 64, 1) + '</span>';
 }
+function lvlOf(it) { var n = +it.level; return n >= 1 && n <= 3 ? n : 0; }
+function lvlLabel(n) { return t('lvlLbl') + ': ' + new Array(n + 1).join('$') + ' · ' + t('lvlWord')[n - 1]; }
+function ptag(n) {
+  var h = 22, w = 46 + 10 * n, k = h * 0.34, cx = k + 5;
+  var d = 'M' + (k + 1) + ' 2 C' + (w * 0.45) + ' 0.8 ' + (w * 0.78) + ' 2.6 ' + (w - 2.5) + ' 1.6 C' + (w - 1) + ' ' + (h * 0.4) + ' ' + (w - 3) + ' ' + (h * 0.7) + ' ' + (w - 2) + ' ' + (h - 1.5) +
+    ' C' + (w * 0.6) + ' ' + (h - 0.4) + ' ' + (w * 0.3) + ' ' + (h - 2.4) + ' ' + (k + 1) + ' ' + (h - 1.8) + ' L1.8 ' + (h - k) + ' C1.2 ' + (h * 0.6) + ' 2.4 ' + (h * 0.4) + ' 1.6 ' + k + ' Z';
+  return '<span class="ptag" style="width:' + w + 'px;height:' + h + 'px"><svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" shape-rendering="geometricPrecision">' +
+    '<path d="' + d + '" fill="#F7F2EA" stroke="#A3643A" stroke-width="2.2" stroke-linejoin="round"/><circle cx="' + cx + '" cy="' + (h / 2) + '" r="2.6" fill="none" stroke="#A3643A" stroke-width="1.4"/>' +
+    '<path d="M' + cx + ' ' + (h / 2) + ' C' + (cx - 6) + ' ' + (h / 2 - 10) + ' ' + (cx - 12) + ' ' + (h / 2 - 4) + ' ' + (cx - 16) + ' ' + (h / 2 - 12) + '" stroke="#A3643A" stroke-width="1" fill="none"/></svg>' +
+    '<span class="ptag-s" style="margin-left:' + (cx + 8) + 'px">' + new Array(n + 1).join('$') + '</span></span>';
+}
+function ptagHang(n) {
+  var h = 22, w = 46 + 10 * n, top = 22, cx = h * 0.34 + 5;
+  return '<span class="ptag-h" role="img" aria-label="' + lvlLabel(n) + '"><span class="ptag-sw" style="width:' + h + 'px;height:' + (w + top) + 'px">' +
+    '<svg class="ptag-str" width="' + h + '" height="' + (top + cx) + '" viewBox="0 0 ' + h + ' ' + (top + cx) + '" aria-hidden="true"><path d="M' + (h / 2) + ' 0 C' + (h / 2 - 4) + ' ' + (top * 0.4) + ' ' + (h / 2 + 5) + ' ' + (top * 0.7) + ' ' + (h / 2) + ' ' + (top + cx) + '" stroke="#5A4636" stroke-width="1" fill="none"/></svg>' +
+    '<span class="ptag-rot" style="top:' + top + 'px;width:' + w + 'px;height:' + h + 'px;transform:translateX(' + h + 'px) rotate(90deg)">' + ptag(n) + '</span></span></span>';
+}
 function card(it) {
   var on = isFav(it.id), inC = isInCart(it.id);
-  return '<article class="card"><a class="open" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</span>' +
+  return '<article class="card"><a class="open" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + (lvlOf(it) ? ptagHang(lvlOf(it)) : '') + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</span>' +
     '<span class="brand">' + esc(it.brand) + '</span><span class="pname">' + esc(it.name) + '</span>' +
     '<span class="meta">' + esc(it.size) + (it.condition ? ' · ' + esc(it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('orderIt') + '</em>' : t('priceReq')) + '</span></a>' +
     '<button class="heart" data-act="fav" data-id="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? t('removeFav') : t('addFav')) + ': ' + esc(it.name) + '" style="color:' + (on ? 'var(--caramel)' : 'var(--espresso)') + '">' + ico('heart', 22, 1.6, on ? 'currentColor' : 'none') + '</button>' +
@@ -521,7 +540,9 @@ function pageCat(r) {
   } else return page404();
   var sizes = []; list.forEach(function (i) { if (i.size && sizes.indexOf(i.size) < 0) sizes.push(i.size); });
   if (S.size && sizes.indexOf(S.size) < 0) S.size = '';
-  var shown = sortItems(S.size ? list.filter(function (i) { return i.size === S.size; }) : list);
+  var lvls = [1, 2, 3].filter(function (n) { return list.some(function (i) { return lvlOf(i) === n; }); });
+  if (S.lvl && lvls.indexOf(S.lvl) < 0) S.lvl = 0;
+  var shown = sortItems(list.filter(function (i) { return (!S.size || i.size === S.size) && (!S.lvl || lvlOf(i) === S.lvl); }));
   var icoName = sub || (CATS.indexOf(cat) > -1 ? cat : cat === 'new' ? 'new' : 'all');
   var subs = '';
   if (cat === 'accessories') {
@@ -532,7 +553,7 @@ function pageCat(r) {
   return '<main id="main" tabindex="-1" class="wrap page">' + crumbs(parts) +
     '<div class="cat-head"><div class="cat-title"><span class="cat-ico fx" style="color:var(--caramel)">' + ico(icoName, 44, 1.2) + '</span><div><h1>' + title + '</h1>' + (sizes.length > 1 ? '' : '<p class="count">' + plural(shown.length) + '</p>') + '</div></div>' +
     '<label class="sort">' + t('sort') + '<select data-act="sort"><option value="new"' + (S.sort === 'new' ? ' selected' : '') + '>' + t('sortNew') + '</option><option value="az"' + (S.sort === 'az' ? ' selected' : '') + '>' + t('sortAz') + '</option></select></label></div>' +
-    subs + sizeBar + '<div class="bar"></div>' +
+    subs + sizeBar + (lvls.length > 1 ? '<div class="sizes"><span class="lbl">' + t('lvlLbl') + '</span><div class="chips scroll"><button class="chip' + (!S.lvl ? ' on' : '') + '" data-act="lvl" data-n="0" aria-pressed="' + !S.lvl + '">' + t('lvlAll') + '</button>' + lvls.map(function (n) { return '<button class="chip chip-tag' + (S.lvl === n ? ' on' : '') + '" data-act="lvl" data-n="' + n + '" aria-pressed="' + (S.lvl === n) + '" aria-label="' + lvlLabel(n) + '">' + ptag(n) + '</button>'; }).join('') + '</div></div>' : '') + '<div class="bar"></div>' +
     (shown.length ? grid(shown) : empty(t('noPieces'), t('noPiecesP'))) + looking() + '</main>';
 }
 
@@ -555,7 +576,7 @@ function pageItem(r) {
   var parts = [[t(it.cat), '#/c/' + it.cat]]; if (it.sub) parts.push([t(it.sub), '#/c/accessories/' + it.sub]); parts.push([esc(it.name)]);
   return '<main id="main" tabindex="-1" class="wrap page">' + crumbs(parts) +
     '<div class="item-wrap"><div class="gallery"><div class="ph" style="aspect-ratio:4/5">' + main + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</div>' + thumbs + '</div>' +
-    '<div class="info"><p class="brand" style="margin:0">' + esc(it.brand) + '</p><h1>' + esc(it.name) + '</h1><p class="serif" style="margin:0;font-size:28px">' + t('priceReq') + '</p>' +
+    '<div class="info"><p class="brand" style="margin:0">' + esc(it.brand) + '</p><h1>' + esc(it.name) + '</h1><div class="pline">' + (lvlOf(it) ? '<span role="img" aria-label="' + lvlLabel(lvlOf(it)) + '">' + ptag(lvlOf(it)) + '</span>' : '') + '<p class="serif" style="margin:0;font-size:28px">' + t('priceReq') + '</p></div>' + (lvlOf(it) ? '<p class="muted lvl-note">' + t('lvlNote') + ' <a href="#/how">' + t('lvlMore') + '</a></p>' : '') +
     '<dl><dt>' + t('size') + '</dt><dd>' + esc(it.size) + '</dd><dt>' + t('condition') + '</dt><dd>' + esc(it.condition) + '</dd><dt>' + t('category') + '</dt><dd>' + esc(catLabel(it)) + '</dd><dt>' + t('ref') + '</dt><dd>' + esc(it.id) + '</dd></dl>' +
     (it.details ? '<p class="muted" style="margin:0">' + esc(it.details) + '</p>' : '') +
     '<div class="inc"><h2 class="inc-h">' + ico('bag', 20, 1.5) + t('incT') + '</h2>' + incl + '</div>' +
@@ -816,7 +837,7 @@ function renderMain(keepScroll) {
   armInit();
   onScroll();
 }
-function go() { S.sent = null; S.fail = false; S.cartErr = {}; S.reply = { ref: '', choice: '', email: '', msg: '', err: {}, done: '', sending: false, fail: false }; S.mega = false; S.menu = false; S.photo = 0; S.lb = null; S.size = ''; if (route().n !== 'book') S.booked = null; render(false); window.scrollTo(0, 0); }
+function go() { S.sent = null; S.fail = false; S.cartErr = {}; S.reply = { ref: '', choice: '', email: '', msg: '', err: {}, done: '', sending: false, fail: false }; S.mega = false; S.menu = false; S.photo = 0; S.lb = null; S.size = ''; S.lvl = 0; if (route().n !== 'book') S.booked = null; render(false); window.scrollTo(0, 0); }
 function closeMenu() {
   var m = document.querySelector('.menu');
   if (!m) { S.menu = false; render(true); return; }
@@ -890,6 +911,7 @@ document.addEventListener('click', function (ev) {
   else if (a === 'menu-acc') { var w = el.closest('.menu-acc'); S.menuAcc = !w.classList.contains('open'); w.classList.toggle('open', S.menuAcc); el.setAttribute('aria-expanded', S.menuAcc); }
   else if (a === 'mega') { S.mega = !S.mega; render(true); }
   else if (a === 'size') { S.size = el.getAttribute('data-size'); render(true); }
+  else if (a === 'lvl') { S.lvl = +el.getAttribute('data-n') || 0; render(true); }
   else if (a === 'favcat') { S.favCat = el.getAttribute('data-c'); render(true); }
   else if (a === 'photo') { S.photo = +el.getAttribute('data-i'); render(true); }
   else if (a === 'lb') { S.lb = +el.getAttribute('data-i'); document.body.style.overflow = 'hidden'; render(true); var lx = document.querySelector('.lb-x'); if (lx) lx.focus(); }
