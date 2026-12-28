@@ -4,7 +4,7 @@
 'use strict';
 var CONFIG = window.MM_CONFIG || {};
 var ITEMS = window.MM_ITEMS || [];
-var ICONS = {"star": "<path d=\"M12 3.6 L14.4 8.9 L20.2 9.5 L15.8 13.4 L17.1 19.2 L12 16.3 L6.9 19.2 L8.2 13.4 L3.8 9.5 L9.6 8.9 Z\"/>", "tag": "<path d=\"M3.6 12.4 L11.6 4.4 H19.6 V12.4 L11.6 20.4 Z\"/><circle cx=\"15.8\" cy=\"8.2\" r=\"1.4\"/>", "tops": "<path d=\"M8 4 L3.5 6.5 L5 10.5 L7 9.6 V20 H17 V9.6 L19 10.5 L20.5 6.5 L16 4 C15.4 5.7 13.9 6.8 12 6.8 C10.1 6.8 8.6 5.7 8 4 Z\"/>", "bottoms": "<path d=\"M7 3 H17 L18 21 H13.6 L12 10.5 L10.4 21 H6 Z\"/><path d=\"M7.1 6 H16.9\"/>", "jackets": "<path d=\"M8.5 4.5 C8.5 2.4 15.5 2.4 15.5 4.5\"/><path d=\"M8.5 4.5 L4.6 7 L3.4 13.4 L5.6 13.9 L6 21 H18 L18.4 13.9 L20.6 13.4 L19.4 7 L15.5 4.5\"/><path d=\"M8.5 4.5 Q12 7.6 15.5 4.5\"/><path d=\"M12 6.4 V21\"/><path d=\"M5.9 10 H18.1\"/><path d=\"M5.9 14 H18.1\"/><path d=\"M6 17.6 H18\"/>", "purses": "<path d=\"M4 10 H20 L19 20.5 H5 Z\"/><path d=\"M4 10 L6.2 14 H17.8 L20 10\"/><rect x=\"10.8\" y=\"13\" width=\"2.4\" height=\"2.4\" rx=\"0.4\"/><path d=\"M8.5 10 V8.2 C8.5 4.4 15.5 4.4 15.5 8.2 V10\"/><path d=\"M6.5 20.5 V21.5\"/><path d=\"M17.5 20.5 V21.5\"/>", "shoes": "<path d=\"M3.8 7.5 L4.6 12 C7.5 13 9.5 16 12 17.8 C14 19 16 19 21.5 19 C21.5 17.4 20.5 16.6 19 16.3 C15.5 15.6 13 14.8 11 13.4 C8.5 11.6 6 9.5 3.8 7.5 Z\"/><path d=\"M4.6 12 L5.2 20.5\"/><path d=\"M4.4 20.5 H6\"/>", "accessories": "<g transform=\"translate(0.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/></g><g transform=\"translate(12.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/></g><g transform=\"translate(0.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/></g><g transform=\"translate(12.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/></g>", "watches": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/>", "belts": "<rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/>", "jewelry": "<path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/>", "wallets": "<path d=\"M3.5 7.5 H18.5 A2 2 0 0 1 20.5 9.5 V18 A2 2 0 0 1 18.5 20 H5.5 A2 2 0 0 1 3.5 18 Z\"/><path d=\"M3.5 7.5 L15 4 V7.5\"/><path d=\"M20.5 12 H16.5 A1.75 1.75 0 0 0 16.5 15.5 H20.5\"/>", "sunglasses": "<path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/>", "new": "<path d=\"M9 3 H15 L19 7 V21 H5 V7 Z\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/>", "bag": "<path d=\"M5 8 H19 L20 21 H4 Z\"/><path d=\"M9 8 V6.5 A3 3 0 0 1 15 6.5 V8\"/>", "truck": "<path d=\"M2.5 6.5 H14 V16.5 H2.5 Z\"/><path d=\"M14 10 H18.5 L21.5 13 V16.5 H14\"/><circle cx=\"7\" cy=\"17.8\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"17.8\" r=\"1.8\"/>", "trash": "<path d=\"M5 7 H19\"/><path d=\"M9 7 V4.5 H15 V7\"/><path d=\"M6.5 7 L7.5 20 H16.5 L17.5 7\"/><path d=\"M10 11 V16\"/><path d=\"M14 11 V16\"/>", "heart": "<path d=\"M12 20 C12 20 4.5 15.4 4.5 9.6 A4 4 0 0 1 12 7.4 A4 4 0 0 1 19.5 9.6 C19.5 15.4 12 20 12 20 Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16 L20.5 20.5\"/>", "menu": "<path d=\"M4 7 H20\"/><path d=\"M4 12 H20\"/><path d=\"M4 17 H20\"/>", "close": "<path d=\"M6 6 L18 18\"/><path d=\"M18 6 L6 18\"/>", "back": "<path d=\"M15 5 L8 12 L15 19\"/>", "chevron": "<path d=\"M6 9 L12 15 L18 9\"/>", "message": "<path d=\"M4 5 H20 V16 H9 L5 19.5 V16 H4 Z\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5 H13\"/>", "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M3.5 6.5 L12 13 L20.5 6.5\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"/><path d=\"M3.5 10 H20.5\"/><path d=\"M8 3 V7\"/><path d=\"M16 3 V7\"/>", "check": "<path d=\"M5 12.5 L10 17.5 L19 7\"/>", "pin": "<path d=\"M12 21 C12 21 5.5 14.8 5.5 9.8 A6.5 6.5 0 0 1 18.5 9.8 C18.5 14.8 12 21 12 21 Z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5 V12 L15 14\"/>"};
+var ICONS = {"filter": "<path d=\"M4 6.5 H20 M7 12 H17 M10 17.5 H14\"/>", "star": "<path d=\"M12 3.6 L14.4 8.9 L20.2 9.5 L15.8 13.4 L17.1 19.2 L12 16.3 L6.9 19.2 L8.2 13.4 L3.8 9.5 L9.6 8.9 Z\"/>", "tag": "<path d=\"M3.6 12.4 L11.6 4.4 H19.6 V12.4 L11.6 20.4 Z\"/><circle cx=\"15.8\" cy=\"8.2\" r=\"1.4\"/>", "tops": "<path d=\"M8 4 L3.5 6.5 L5 10.5 L7 9.6 V20 H17 V9.6 L19 10.5 L20.5 6.5 L16 4 C15.4 5.7 13.9 6.8 12 6.8 C10.1 6.8 8.6 5.7 8 4 Z\"/>", "bottoms": "<path d=\"M7 3 H17 L18 21 H13.6 L12 10.5 L10.4 21 H6 Z\"/><path d=\"M7.1 6 H16.9\"/>", "jackets": "<path d=\"M8.5 4.5 C8.5 2.4 15.5 2.4 15.5 4.5\"/><path d=\"M8.5 4.5 L4.6 7 L3.4 13.4 L5.6 13.9 L6 21 H18 L18.4 13.9 L20.6 13.4 L19.4 7 L15.5 4.5\"/><path d=\"M8.5 4.5 Q12 7.6 15.5 4.5\"/><path d=\"M12 6.4 V21\"/><path d=\"M5.9 10 H18.1\"/><path d=\"M5.9 14 H18.1\"/><path d=\"M6 17.6 H18\"/>", "purses": "<path d=\"M4 10 H20 L19 20.5 H5 Z\"/><path d=\"M4 10 L6.2 14 H17.8 L20 10\"/><rect x=\"10.8\" y=\"13\" width=\"2.4\" height=\"2.4\" rx=\"0.4\"/><path d=\"M8.5 10 V8.2 C8.5 4.4 15.5 4.4 15.5 8.2 V10\"/><path d=\"M6.5 20.5 V21.5\"/><path d=\"M17.5 20.5 V21.5\"/>", "shoes": "<path d=\"M3.8 7.5 L4.6 12 C7.5 13 9.5 16 12 17.8 C14 19 16 19 21.5 19 C21.5 17.4 20.5 16.6 19 16.3 C15.5 15.6 13 14.8 11 13.4 C8.5 11.6 6 9.5 3.8 7.5 Z\"/><path d=\"M4.6 12 L5.2 20.5\"/><path d=\"M4.4 20.5 H6\"/>", "accessories": "<g transform=\"translate(0.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/></g><g transform=\"translate(12.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/></g><g transform=\"translate(0.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/></g><g transform=\"translate(12.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/></g>", "watches": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/>", "belts": "<rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/>", "jewelry": "<path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/>", "wallets": "<path d=\"M3.5 7.5 H18.5 A2 2 0 0 1 20.5 9.5 V18 A2 2 0 0 1 18.5 20 H5.5 A2 2 0 0 1 3.5 18 Z\"/><path d=\"M3.5 7.5 L15 4 V7.5\"/><path d=\"M20.5 12 H16.5 A1.75 1.75 0 0 0 16.5 15.5 H20.5\"/>", "sunglasses": "<path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/>", "new": "<path d=\"M9 3 H15 L19 7 V21 H5 V7 Z\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/>", "bag": "<path d=\"M5 8 H19 L20 21 H4 Z\"/><path d=\"M9 8 V6.5 A3 3 0 0 1 15 6.5 V8\"/>", "truck": "<path d=\"M2.5 6.5 H14 V16.5 H2.5 Z\"/><path d=\"M14 10 H18.5 L21.5 13 V16.5 H14\"/><circle cx=\"7\" cy=\"17.8\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"17.8\" r=\"1.8\"/>", "trash": "<path d=\"M5 7 H19\"/><path d=\"M9 7 V4.5 H15 V7\"/><path d=\"M6.5 7 L7.5 20 H16.5 L17.5 7\"/><path d=\"M10 11 V16\"/><path d=\"M14 11 V16\"/>", "heart": "<path d=\"M12 20 C12 20 4.5 15.4 4.5 9.6 A4 4 0 0 1 12 7.4 A4 4 0 0 1 19.5 9.6 C19.5 15.4 12 20 12 20 Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16 L20.5 20.5\"/>", "menu": "<path d=\"M4 7 H20\"/><path d=\"M4 12 H20\"/><path d=\"M4 17 H20\"/>", "close": "<path d=\"M6 6 L18 18\"/><path d=\"M18 6 L6 18\"/>", "back": "<path d=\"M15 5 L8 12 L15 19\"/>", "chevron": "<path d=\"M6 9 L12 15 L18 9\"/>", "message": "<path d=\"M4 5 H20 V16 H9 L5 19.5 V16 H4 Z\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5 H13\"/>", "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M3.5 6.5 L12 13 L20.5 6.5\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"/><path d=\"M3.5 10 H20.5\"/><path d=\"M8 3 V7\"/><path d=\"M16 3 V7\"/>", "check": "<path d=\"M5 12.5 L10 17.5 L19 7\"/>", "pin": "<path d=\"M12 21 C12 21 5.5 14.8 5.5 9.8 A6.5 6.5 0 0 1 18.5 9.8 C18.5 14.8 12 21 12 21 Z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5 V12 L15 14\"/>"};
 
 var CATS = ['tops', 'bottoms', 'jackets', 'purses', 'shoes', 'accessories'];
 var SUBS = ['watches', 'belts', 'jewelry', 'wallets', 'sunglasses'];
@@ -363,11 +363,6 @@ function card(it) {
     '<button class="heart" data-act="fav" data-id="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? t('removeFav') : t('addFav')) + ': ' + esc(it.name) + '" style="color:' + (on ? 'var(--caramel)' : 'var(--espresso)') + '">' + ico('heart', 22, 1.6, on ? 'currentColor' : 'none') + '</button>' +
     '<button class="ask cartbtn' + (inC ? ' in' : '') + '" data-act="cart" data-id="' + esc(it.id) + '" aria-pressed="' + inC + '">' + (inC ? ico('check', 16, 1.8) + ' ' + t('inCart') : ico('bag', 16, 1.5) + ' ' + t(isOut(it) ? 'orderItBtn' : 'addCart')) + '</button></article>';
 }
-function sortItems(list) {
-  var l = list.slice();
-  if (S.sort === 'az') l.sort(function (a, b) { return (a.name + a.brand).localeCompare(b.name + b.brand); });
-  return l;
-}
 function grid(list) { return '<div class="grid">' + list.map(card).join('') + '</div>'; }
 function empty(title, body) {
   return '<div class="empty"><span style="color:var(--caramel)">' + ico('all', 40, 1.2) + '</span><h2 class="serif" style="margin:0;font-size:30px">' + title + '</h2><p class="muted">' + body + '</p><button class="btn" data-act="ask-general">' + t('tellUs') + '</button></div>';
@@ -560,6 +555,63 @@ function pageHome() {
     '<section class="visit sec"><div class="wrap visit-in"><div style="display:flex;flex-direction:column;gap:16px"><h2>' + t('visitT') + '</h2><p style="margin:0;font-size:16px">' + t('visitP') + '</p></div><div class="btns"><a class="btn-l" href="#/book">' + t('bookVisit') + '</a>' + (CONFIG.instagram ? '<a class="btn-ol" href="' + igUrl() + '" target="_blank" rel="noopener">' + t('msgUs') + '</a>' : '') + '</div></div></section></main>';
 }
 
+Object.assign(T.en, {"filters": "Filters", "f_who": "Who it’s for", "f_type": "Type", "f_q": "Quality", "f_lvl": "Price", "f_size": "Size", "f_brand": "Brand", "f_avail": "Availability", "inStock": "In stock", "canOrder": "We can order it", "clearAll": "Clear all", "fShow": "Show", "remove": "Remove", "sortLo": "Price: low to high", "sortHi": "Price: high to low", "q_prestige": "Prestige", "q_signature": "Signature", "q_essential": "Essential", "q_prestige_d": "Our finest pieces, top quality", "q_signature_d": "Very high quality", "q_essential_d": "Good quality, everyday luxury", "ty_sweaters": "Sweaters", "ty_cardigans": "Cardigans", "ty_shirts": "Shirts", "ty_tshirts": "T-shirts", "ty_hoodies": "Hoodies", "ty_trousers": "Trousers", "ty_jeans": "Jeans", "ty_skirts": "Skirts", "ty_shorts": "Shorts", "ty_coats": "Coats", "ty_puffers": "Puffers", "ty_blazers": "Blazers", "ty_leather": "Leather jackets", "ty_heels": "Heels", "ty_boots": "Boots", "ty_sneakers": "Sneakers", "ty_dress": "Dress shoes", "ty_loafers": "Loafers", "ty_sandals": "Sandals", "ty_handbags": "Handbags", "ty_crossbody": "Crossbody", "ty_totes": "Totes", "ty_clutches": "Clutches", "ty_briefcases": "Briefcases", "qualityLbl": "Quality"});
+Object.assign(T.fr, {"filters": "Filtres", "f_who": "Pour qui", "f_type": "Type", "f_q": "Qualité", "f_lvl": "Prix", "f_size": "Taille", "f_brand": "Marque", "f_avail": "Disponibilité", "inStock": "En stock", "canOrder": "On peut la commander", "clearAll": "Tout effacer", "fShow": "Voir", "remove": "Retirer", "sortLo": "Prix : du plus bas au plus élevé", "sortHi": "Prix : du plus élevé au plus bas", "q_prestige": "Prestige", "q_signature": "Signature", "q_essential": "Essentiel", "q_prestige_d": "Nos plus belles pièces, qualité supérieure", "q_signature_d": "Très haute qualité", "q_essential_d": "Belle qualité, luxe au quotidien", "ty_sweaters": "Chandails", "ty_cardigans": "Cardigans", "ty_shirts": "Chemises", "ty_tshirts": "T-shirts", "ty_hoodies": "Kangourous", "ty_trousers": "Pantalons", "ty_jeans": "Jeans", "ty_skirts": "Jupes", "ty_shorts": "Shorts", "ty_coats": "Manteaux", "ty_puffers": "Doudounes", "ty_blazers": "Blazers", "ty_leather": "Vestes en cuir", "ty_heels": "Talons", "ty_boots": "Bottes", "ty_sneakers": "Espadrilles", "ty_dress": "Chaussures habillées", "ty_loafers": "Mocassins", "ty_sandals": "Sandales", "ty_handbags": "Sacs à main", "ty_crossbody": "Bandoulière", "ty_totes": "Fourre-tout", "ty_clutches": "Pochettes", "ty_briefcases": "Porte-documents", "qualityLbl": "Qualité"});
+var QUAL = ['prestige', 'signature', 'essential'];
+var TYPES = { tops: ['sweaters', 'cardigans', 'shirts', 'tshirts', 'hoodies'], bottoms: ['trousers', 'jeans', 'skirts', 'shorts'], jackets: ['coats', 'puffers', 'blazers', 'leather'],
+  shoes: ['heels', 'boots', 'sneakers', 'dress', 'loafers', 'sandals'], purses: ['handbags', 'crossbody', 'totes', 'clutches', 'briefcases'] };
+function typeOf(it) { return it.cat === 'accessories' ? it.sub : it.type; }
+function fEmpty() { return { size: [], lvl: [], q: [], brand: [], type: [], avail: [] }; }
+function fMatch(it, f, skip) {
+  function ok(k, v) { return skip === k || !f[k].length || f[k].indexOf(v) > -1; }
+  return ok('size', it.size) && ok('lvl', String(lvlOf(it))) && ok('q', it.quality) && ok('brand', it.brand) && ok('type', typeOf(it)) && ok('avail', isOut(it) ? 'order' : 'in');
+}
+function fCount(f) { var n = 0; for (var k in f) n += f[k].length; return n; }
+function fLabel(k, v) {
+  if (k === 'lvl') return new Array(+v + 1).join('$');
+  if (k === 'q') return t('q_' + v);
+  if (k === 'type') return t(SUBS.indexOf(v) > -1 ? v : 'ty_' + v);
+  if (k === 'avail') return t(v === 'in' ? 'inStock' : 'canOrder');
+  if (k === 'size') return t('size') + ' ' + v;
+  return v;
+}
+function sortItems(list) {
+  var l = list.slice();
+  if (S.sort === 'az') l.sort(function (a, b) { return (a.name + a.brand).localeCompare(b.name + b.brand); });
+  else if (S.sort === 'lo' || S.sort === 'hi') l.sort(function (a, b) { var d = (lvlOf(a) || 9) - (lvlOf(b) || 9); return S.sort === 'lo' ? d : (lvlOf(b) || 0) - (lvlOf(a) || 0); });
+  return l;
+}
+function fPanel(cat, sub, base, f, shownN) {
+  function opts(k, values, render) {
+    var vals = values.filter(function (v) { return base.some(function (i) { return fMatch(i, { size: [], lvl: [], q: [], brand: [], type: [], avail: [] }, null) && (k === 'size' ? i.size : k === 'lvl' ? String(lvlOf(i)) : k === 'q' ? i.quality : k === 'brand' ? i.brand : k === 'type' ? typeOf(i) : (isOut(i) ? 'order' : 'in')) === v; }); });
+    if (vals.length < 2 && !(f[k].length)) return '';
+    return '<section class="fp-sec"><h3>' + t('f_' + k) + '</h3><div class="fp-opts' + (k === 'q' ? ' col' : '') + '">' + vals.map(function (v) {
+      var on = f[k].indexOf(v) > -1;
+      var n = base.filter(function (i) { var g = {}; for (var x in f) g[x] = f[x]; g[k] = [v]; return fMatch(i, g, null); }).length;
+      return '<button type="button" class="fp-o' + (on ? ' on' : '') + (k === 'lvl' ? ' tag' : '') + '" data-act="f-t" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '') + '>' + render(v) + '<em>' + n + '</em></button>';
+    }).join('') + '</div></section>';
+  }
+  var who = GCATS.indexOf(cat) > -1 ? '<section class="fp-sec"><h3>' + t('f_who') + '</h3><div class="fp-opts">' + ['', 'women', 'men'].map(function (g) {
+    var on = (sub || '') === g; return '<a class="fp-o' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 30) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') + '</div></section>' : '';
+  var sizes = [], brands = [];
+  base.forEach(function (i) { if (i.size && sizes.indexOf(i.size) < 0) sizes.push(i.size); if (i.brand && brands.indexOf(i.brand) < 0) brands.push(i.brand); });
+  brands.sort();
+  var types = cat === 'accessories' ? SUBS : (TYPES[cat] || []).concat([]);
+  if (!TYPES[cat] && cat !== 'accessories') { types = []; base.forEach(function (i) { var ty = typeOf(i); if (ty && types.indexOf(ty) < 0) types.push(ty); }); }
+  var body = who +
+    opts('type', types, function (v) { return '<span>' + fLabel('type', v) + '</span>'; }) +
+    opts('q', QUAL, function (v) { return '<span class="q"><strong>' + t('q_' + v) + '</strong><small>' + t('q_' + v + '_d') + '</small></span>'; }) +
+    opts('lvl', ['1', '2', '3'], function (v) { return ptag(+v); }) +
+    opts('size', sizes, function (v) { return '<span>' + esc(v) + '</span>'; }) +
+    opts('brand', brands, function (v) { return '<span>' + esc(v) + '</span>'; }) +
+    opts('avail', ['in', 'order'], function (v) { return '<span>' + fLabel('avail', v) + '</span>'; }) +
+    '<section class="fp-sec"><h3>' + t('sort') + '</h3><div class="fp-opts">' + [['new', 'sortNew'], ['lo', 'sortLo'], ['hi', 'sortHi'], ['az', 'sortAz']].map(function (o) {
+      var on = (S.sort || 'new') === o[0]; return '<button type="button" class="fp-o' + (on ? ' on' : '') + '" data-act="f-sort" data-v="' + o[0] + '" aria-pressed="' + on + '"><span>' + t(o[1]) + '</span></button>'; }).join('') + '</div></section>';
+  return '<div class="fp-wrap' + (S.fAnim ? ' anim' : '') + '"><div class="fp-back" data-act="f-close"></div><aside class="fpanel" role="dialog" aria-modal="true" aria-labelledby="fp-h">' +
+    '<div class="fp-head"><h2 id="fp-h">' + ico('filter', 22, 1.5) + t('filters') + '</h2><button type="button" class="fp-x" data-act="f-close" aria-label="' + t('armX') + '">' + ico('close', 22, 1.6) + '</button></div>' +
+    '<div class="fp-body">' + body + '</div>' +
+    '<div class="fp-foot"><button type="button" class="btn-link" data-act="f-clear"' + (fCount(f) ? '' : ' disabled') + '>' + t('clearAll') + '</button><button type="button" class="btn" data-act="f-close">' + t('fShow') + ' ' + plural(shownN) + '</button></div></aside></div>';
+}
 function pageCat(r) {
   var cat = r.cat, sub = r.sub, list, title, parts;
   if (cat === 'all') { list = ITEMS; title = t('all'); parts = [[title]]; }
@@ -570,28 +622,23 @@ function pageCat(r) {
     if (sub && SUBS.indexOf(sub) > -1) { list = list.filter(function (i) { return i.sub === sub; }); title = t(sub); parts = [[t(cat), '#/c/' + cat], [title]]; }
     else if (sub === 'women' || sub === 'men') { list = list.filter(function (i) { return !i.gender || i.gender === sub || i.gender === 'unisex'; }); title = t(cat) + ' · ' + t(sub); parts = [[t(cat), '#/c/' + cat], [t(sub)]]; }
   } else return page404();
-  var sizes = []; list.forEach(function (i) { if (i.size && sizes.indexOf(i.size) < 0) sizes.push(i.size); });
-  if (S.size && sizes.indexOf(S.size) < 0) S.size = '';
-  var lvls = [1, 2, 3].filter(function (n) { return list.some(function (i) { return lvlOf(i) === n; }); });
-  if (S.lvl && lvls.indexOf(S.lvl) < 0) S.lvl = 0;
-  var shown = sortItems(list.filter(function (i) { return (!S.size || i.size === S.size) && (!S.lvl || lvlOf(i) === S.lvl); }));
+  if (S.fCat !== cat) { S.f = fEmpty(); S.fCat = cat; }
+  var f = S.f, shown = sortItems(list.filter(function (i) { return fMatch(i, f, null); }));
   var icoName = (SUBS.indexOf(sub) > -1 && sub) || (CATS.indexOf(cat) > -1 ? cat : cat === 'new' ? 'new' : cat === 'classics' ? 'star' : cat === 'sale' ? 'tag' : 'all');
-  var subs = '';
-  if (GCATS.indexOf(cat) > -1) {
-    subs = '<div class="chips scroll gchips">' + ['', 'women', 'men'].map(function (g) { var on = (sub || '') === g; return '<a class="chip' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 26) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') + '</div>';
-  }
-  if (cat === 'accessories') {
-    subs = '<div class="chips scroll"><a class="fx subchip' + (!sub ? ' on' : '') + '" href="#/c/accessories"><span style="color:var(--caramel)">' + ico('accessories', 30, 1.3) + '</span>' + t('all') + '</a>' +
-      SUBS.map(function (s) { return '<a class="fx subchip' + (sub === s ? ' on' : '') + '" href="#/c/accessories/' + s + '"><span style="color:var(--caramel)">' + ico(s, 30, 1.3) + '</span>' + t(s) + '</a>'; }).join('') + '</div>';
-  }
-  var sizeBar = sizes.length > 1 ? '<div class="sizes"><span class="lbl">' + t('size') + '</span><div class="chips scroll"><button class="chip' + (!S.size ? ' on' : '') + '" data-act="size" data-size="" aria-pressed="' + !S.size + '">' + t('allSizes') + '</button>' + sizes.map(function (s) { return '<button class="chip' + (S.size === s ? ' on' : '') + '" data-act="size" data-size="' + esc(s) + '" aria-pressed="' + (S.size === s) + '">' + esc(s) + '</button>'; }).join('') + '</div><span class="count">' + plural(shown.length) + '</span></div>' : '';
+  var quick = GCATS.indexOf(cat) > -1 ? ['', 'women', 'men'].map(function (g) { var on = (sub || '') === g; return '<a class="chip' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 24) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') : '';
+  if (cat === 'accessories') quick = '<a class="chip' + (!sub ? ' on' : '') + '" href="#/c/accessories"><span>' + t('all') + '</span></a>' + SUBS.map(function (k) { return '<a class="chip' + (sub === k ? ' on' : '') + '" href="#/c/accessories/' + k + '">' + riso(k, 24) + '<span>' + t(k) + '</span></a>'; }).join('');
+  var n = fCount(f);
+  var tags = [];
+  for (var k in f) f[k].forEach(function (v) { tags.push('<button type="button" class="ftag" data-act="f-t" data-k="' + k + '" data-v="' + esc(v) + '" aria-label="' + t('remove') + ': ' + esc(fLabel(k, v)) + '">' + (k === 'lvl' ? ptag(+v) : '<span>' + esc(fLabel(k, v)) + '</span>') + ico('close', 14, 2) + '</button>'); });
+  var bar = '<div class="fbar"><button type="button" class="fbtn" data-act="f-open" aria-haspopup="dialog">' + ico('filter', 18, 1.6) + '<span>' + t('filters') + '</span>' + (n ? '<b>' + n + '</b>' : '') + '</button>' +
+    (quick ? '<div class="chips scroll fquick">' + quick + '</div>' : '') + '<span class="count">' + plural(shown.length) + '</span></div>' +
+    (tags.length ? '<div class="ftags">' + tags.join('') + '<button type="button" class="btn-link" data-act="f-clear">' + t('clearAll') + '</button></div>' : '');
   return '<main id="main" tabindex="-1" class="wrap page">' + crumbs(parts) +
-    '<div class="cat-head"><div class="cat-title"><span class="cat-ico fx" style="color:var(--caramel)">' + ico(icoName, 44, 1.2) + '</span><div><h1>' + title + '</h1>' + (sizes.length > 1 ? '' : '<p class="count">' + plural(shown.length) + '</p>') + '</div></div>' +
-    '<label class="sort">' + t('sort') + '<select data-act="sort"><option value="new"' + (S.sort === 'new' ? ' selected' : '') + '>' + t('sortNew') + '</option><option value="az"' + (S.sort === 'az' ? ' selected' : '') + '>' + t('sortAz') + '</option></select></label></div>' +
-    subs + sizeBar + (lvls.length > 1 ? '<div class="sizes"><span class="lbl">' + t('lvlLbl') + '</span><div class="chips scroll"><button class="chip' + (!S.lvl ? ' on' : '') + '" data-act="lvl" data-n="0" aria-pressed="' + !S.lvl + '">' + t('lvlAll') + '</button>' + lvls.map(function (n) { return '<button class="chip chip-tag' + (S.lvl === n ? ' on' : '') + '" data-act="lvl" data-n="' + n + '" aria-pressed="' + (S.lvl === n) + '" aria-label="' + lvlLabel(n) + '">' + ptag(n) + '</button>'; }).join('') + '</div></div>' : '') + '<div class="bar"></div>' +
-    (shown.length ? grid(shown) : empty(t('noPieces'), t('noPiecesP'))) + looking() + '</main>';
+    '<div class="cat-head"><div class="cat-title"><span class="cat-ico fx" style="color:var(--caramel)">' + ico(icoName, 44, 1.2) + '</span><div><h1>' + title + '</h1></div></div></div>' +
+    bar + '<div class="bar"></div>' +
+    (shown.length ? grid(shown) : empty(t('noPieces'), t('noPiecesP'))) + looking() + '</main>' +
+    (S.fOpen ? fPanel(cat, sub, list, f, shown.length) : '');
 }
-
 function pageItem(r) {
   var it = byId(r.id); if (!it) return pageError(t('e404T'), t('itemGone'), '<button class="btn-o" data-act="ask-general">' + t('goneAsk') + '</button>');
   var on = isFav(it.id), inC = isInCart(it.id);
@@ -612,7 +659,7 @@ function pageItem(r) {
   return '<main id="main" tabindex="-1" class="wrap page">' + crumbs(parts) +
     '<div class="item-wrap"><div class="gallery"><div class="ph" style="aspect-ratio:4/5">' + main + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</div>' + thumbs + '</div>' +
     '<div class="info"><p class="brand" style="margin:0">' + esc(it.brand) + '</p><h1>' + esc(it.name) + '</h1><div class="pline">' + (lvlOf(it) ? '<span role="img" aria-label="' + lvlLabel(lvlOf(it)) + '">' + ptag(lvlOf(it)) + '</span>' : '') + '<p class="serif" style="margin:0;font-size:28px">' + t('priceReq') + '</p></div>' + (lvlOf(it) ? '<p class="muted lvl-note">' + t('lvlNote') + ' <a href="#/how">' + t('lvlMore') + '</a></p>' : '') +
-    '<dl><dt>' + t('size') + '</dt><dd>' + esc(it.size) + '</dd><dt>' + t('condition') + '</dt><dd>' + esc(it.condition) + '</dd><dt>' + t('category') + '</dt><dd>' + esc(catLabel(it)) + '</dd><dt>' + t('ref') + '</dt><dd>' + esc(it.id) + '</dd></dl>' +
+    '<dl><dt>' + t('size') + '</dt><dd>' + esc(it.size) + '</dd><dt>' + t('condition') + '</dt><dd>' + esc(it.condition) + '</dd>' + (it.quality ? '<dt>' + t('qualityLbl') + '</dt><dd>' + t('q_' + it.quality) + '</dd>' : '') + '<dt>' + t('category') + '</dt><dd>' + esc(catLabel(it)) + '</dd><dt>' + t('ref') + '</dt><dd>' + esc(it.id) + '</dd></dl>' +
     (it.details ? '<p class="muted" style="margin:0">' + esc(it.details) + '</p>' : '') +
     '<div class="inc"><h2 class="inc-h">' + ico('bag', 20, 1.5) + t('incT') + '</h2>' + incl + '</div>' +
     (isOut(it) ? '<div class="outbox"><span class="fx" style="color:var(--caramel)">' + ico('truck', 26, 1.4) + '</span><div><strong>' + t('outT') + '</strong><p>' + t('outP') + '</p></div></div>' : '') +
@@ -947,6 +994,13 @@ document.addEventListener('click', function (ev) {
   else if (a === 'mega') { S.mega = !S.mega; render(true); }
   else if (a === 'size') { S.size = el.getAttribute('data-size'); render(true); }
   else if (a === 'lvl') { S.lvl = +el.getAttribute('data-n') || 0; render(true); }
+  else if (a === 'f-open') { S.fOpen = true; S.fAnim = true; render(true); S.fAnim = false; var fb = document.querySelector('.fp-x'); if (fb) fb.focus(); }
+  else if (a === 'f-close') { var w = document.querySelector('.fp-wrap'); if (w) { w.classList.add('out'); setTimeout(function () { S.fOpen = false; render(true); var ob = document.querySelector('.fbtn'); if (ob) ob.focus(); }, 260); } }
+  else if (a === 'f-t' || a === 'f-clear' || a === 'f-sort') {
+    var k = el.getAttribute('data-k'), v = el.getAttribute('data-v');
+    if (a === 'f-clear') S.f = fEmpty(); else if (a === 'f-sort') S.sort = v; else { var arr = S.f[k], ix = arr.indexOf(v); if (ix > -1) arr.splice(ix, 1); else arr.push(v); }
+    var bd = document.querySelector('.fp-body'), sc = bd ? bd.scrollTop : 0; render(true); var nb = document.querySelector('.fp-body'); if (nb) nb.scrollTop = sc;
+  }
   else if (a === 'favcat') { S.favCat = el.getAttribute('data-c'); render(true); }
   else if (a === 'photo') { S.photo = +el.getAttribute('data-i'); render(true); }
   else if (a === 'lb') { S.lb = +el.getAttribute('data-i'); document.body.style.overflow = 'hidden'; render(true); var lx = document.querySelector('.lb-x'); if (lx) lx.focus(); }
@@ -954,6 +1008,7 @@ document.addEventListener('click', function (ev) {
   else if (a === 'lb-step') { var lit = byId(route().id), ln = lit && lit.photos ? lit.photos.length : 0; if (ln) { S.lb = (S.lb + (+el.getAttribute('data-d')) + ln) % ln; render(true); } }
   else if (a === 'time') { S.form.time = el.getAttribute('data-t'); render(true); }
 });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.fOpen) { var x = document.querySelector('.fp-x'); if (x) x.click(); } });
 document.addEventListener('change', function (ev) { if (ev.target.getAttribute && ev.target.getAttribute('data-act') === 'sort') { S.sort = ev.target.value; render(true); } });
 document.addEventListener('input', function (ev) {
   var tg = ev.target;
