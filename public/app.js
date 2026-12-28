@@ -11,16 +11,16 @@ var SUBS = ['watches', 'belts', 'jewelry', 'wallets', 'sunglasses'];
 
 var T = {
   en: {
-    skip: 'Skip to content', topbar: 'Authentic luxury, for less · Montréal · By appointment',
+    skip: 'Skip to content', topbar: 'Luxury, for less · Montréal · By appointment',
     shop: 'Shop', all: 'All pieces', 'new': 'New in', favourites: 'Favourites', search: 'Search', menu: 'Menu', close: 'Close', back: 'Back',
     tops: 'Tops', bottoms: 'Bottoms', jackets: 'Jackets', purses: 'Purses', shoes: 'Shoes', accessories: 'Accessories',
     watches: 'Watches', belts: 'Belts', jewelry: 'Jewelry', wallets: 'Wallets', sunglasses: 'Sunglasses',
     tops_d: 'Shirts, knits and tees', bottoms_d: 'Trousers, jeans and skirts', jackets_d: 'Coats, puffers and blazers', purses_d: 'Handbags and crossbody bags', shoes_d: 'Heels, boots and sneakers', accessories_d: 'Watches, belts, jewelry, wallets, sunglasses',
-    heroT: 'Authentic luxury, for less.', heroP: 'Designer clothes and accessories at fairer prices. Browse every piece here, then visit the Montréal boutique by appointment.',
+    heroT: 'Luxury, for less.', heroP: 'Designer clothes and accessories at fairer prices. Browse every piece here, then visit the Montréal boutique by appointment.',
     browse: 'Browse the collection', bookVisit: 'Book a visit',
     shopBy: 'Shop by category', newIn: 'New in', seeAll: 'See all pieces',
     howT: 'How it works', h1t: 'Browse', h1p: 'Look through every piece online and save your favourites with the heart.', h2t: 'Ask', h2p: 'Message us about any piece. We reply with the price and whether it is still available.', h3t: 'Visit', h3p: 'Book a private appointment in Montréal to see and try on your pieces.',
-    whyT: 'Why MtlMaison', w1t: 'Authentic', w1p: 'Every piece is checked before it is listed.', w2t: 'Fairer prices', w2p: 'Designer quality without the full retail price.', w3t: 'Personal', w3p: 'A private appointment, not a busy shop floor.',
+    whyT: 'Why MtlMaison', w1t: 'Hand-checked', w1p: 'Every piece is inspected before it is listed.', w2t: 'Fairer prices', w2p: 'Designer quality without the full retail price.', w3t: 'Personal', w3p: 'A private appointment, not a busy shop floor.',
     visitT: 'Visit us in Montréal', visitP: 'By appointment only.', msgUs: 'Message us on Instagram',
     pieces: 'pieces', piece: 'piece', priceReq: 'Price on request', askPiece: 'Ask about this piece', askAllFav: 'Ask about all favourites',
     save: 'Save to favourites', saved: 'Saved to favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites',
@@ -46,7 +46,7 @@ var T = {
     rights: 'MtlMaison · Montréal', contactUs: 'Contact us', langBtn: 'FR', langLbl: 'Passer au français',
     privT: 'Privacy policy', privUpd: 'Last updated: November 2026',
     privBody: function (c) { return [
-      ['Who we are', 'MtlMaison is a Montréal boutique that sells authentic designer clothes and accessories by appointment. The person in charge of personal information is ' + c.name + ', reachable at ' + c.email + '.'],
+      ['Who we are', 'MtlMaison is a Montréal boutique that sells designer clothes and accessories by appointment. The person in charge of personal information is ' + c.name + ', reachable at ' + c.email + '.'],
       ['What we collect', 'Only what you give us when you contact us or request a visit: your name, email address, phone number (optional), the pieces in your cart, whether you want pickup or delivery, your delivery city if you choose delivery, preferred date and time if you book a visit, and your message. We do not ask for payment details because nothing is paid on this website.'],
       ['Why we collect it', 'To answer your questions, tell you about a piece and arrange your appointment. We do not use it for anything else, and we do not sell or rent it.'],
       ['Who sees it', 'Only the MtlMaison team. If you message us on Instagram or TikTok, those platforms handle your message under their own policies.'],
@@ -56,16 +56,16 @@ var T = {
     ]; }
   },
   fr: {
-    skip: 'Aller au contenu', topbar: 'Le luxe authentique, à meilleur prix · Montréal · Sur rendez-vous',
+    skip: 'Aller au contenu', topbar: 'Le luxe, à meilleur prix · Montréal · Sur rendez-vous',
     shop: 'Boutique', all: 'Toutes les pièces', 'new': 'Nouveautés', favourites: 'Favoris', search: 'Recherche', menu: 'Menu', close: 'Fermer', back: 'Retour',
     tops: 'Hauts', bottoms: 'Bas', jackets: 'Manteaux', purses: 'Sacs à main', shoes: 'Chaussures', accessories: 'Accessoires',
     watches: 'Montres', belts: 'Ceintures', jewelry: 'Bijoux', wallets: 'Portefeuilles', sunglasses: 'Lunettes de soleil',
     tops_d: 'Chemises, tricots et t-shirts', bottoms_d: 'Pantalons, jeans et jupes', jackets_d: 'Manteaux, doudounes et blazers', purses_d: 'Sacs à main et sacs bandoulière', shoes_d: 'Talons, bottes et espadrilles', accessories_d: 'Montres, ceintures, bijoux, portefeuilles, lunettes',
-    heroT: 'Le luxe authentique, à meilleur prix.', heroP: 'Vêtements et accessoires de designer à des prix plus justes. Parcourez chaque pièce ici, puis venez à la boutique de Montréal sur rendez-vous.',
+    heroT: 'Le luxe, à meilleur prix.', heroP: 'Vêtements et accessoires de designer à des prix plus justes. Parcourez chaque pièce ici, puis venez à la boutique de Montréal sur rendez-vous.',
     browse: 'Parcourir la collection', bookVisit: 'Prendre rendez-vous',
     shopBy: 'Magasiner par catégorie', newIn: 'Nouveautés', seeAll: 'Voir toutes les pièces',
     howT: 'Comment ça marche', h1t: 'Parcourir', h1p: 'Regardez chaque pièce en ligne et gardez vos favoris avec le cœur.', h2t: 'Demander', h2p: 'Écrivez-nous pour toute pièce. Nous répondons avec le prix et la disponibilité.', h3t: 'Visiter', h3p: 'Prenez un rendez-vous privé à Montréal pour voir et essayer vos pièces.',
-    whyT: 'Pourquoi MtlMaison', w1t: 'Authentique', w1p: 'Chaque pièce est vérifiée avant d’être affichée.', w2t: 'Prix plus justes', w2p: 'La qualité du designer sans le plein prix.', w3t: 'Personnel', w3p: 'Un rendez-vous privé, pas une boutique achalandée.',
+    whyT: 'Pourquoi MtlMaison', w1t: 'Vérifié à la main', w1p: 'Chaque pièce est inspectée avant d’être affichée.', w2t: 'Prix plus justes', w2p: 'La qualité du designer sans le plein prix.', w3t: 'Personnel', w3p: 'Un rendez-vous privé, pas une boutique achalandée.',
     visitT: 'Venez nous voir à Montréal', visitP: 'Sur rendez-vous seulement.', msgUs: 'Écrivez-nous sur Instagram',
     pieces: 'pièces', piece: 'pièce', priceReq: 'Prix sur demande', askPiece: 'Demander cette pièce', askAllFav: 'Demander tous mes favoris',
     save: 'Ajouter aux favoris', saved: 'Dans vos favoris', addFav: 'Ajouter aux favoris', removeFav: 'Retirer des favoris',
@@ -91,7 +91,7 @@ var T = {
     rights: 'MtlMaison · Montréal', contactUs: 'Nous joindre', langBtn: 'EN', langLbl: 'Switch to English',
     privT: 'Politique de confidentialité', privUpd: 'Dernière mise à jour : novembre 2026',
     privBody: function (c) { return [
-      ['Qui nous sommes', 'MtlMaison est une boutique montréalaise qui vend des vêtements et accessoires de designer authentiques, sur rendez-vous. La personne responsable des renseignements personnels est ' + c.name + ', joignable à ' + c.email + '.'],
+      ['Qui nous sommes', 'MtlMaison est une boutique montréalaise qui vend des vêtements et accessoires de designer, sur rendez-vous. La personne responsable des renseignements personnels est ' + c.name + ', joignable à ' + c.email + '.'],
       ['Ce que nous recueillons', 'Seulement ce que vous nous donnez lorsque vous nous écrivez ou demandez une visite : votre nom, votre courriel, votre téléphone (facultatif), les pièces de votre panier, votre choix de ramassage ou de livraison, votre ville de livraison si vous choisissez la livraison, la date et l’heure souhaitées si vous prenez rendez-vous, et votre message. Nous ne demandons aucun renseignement de paiement, car rien ne se vend sur ce site.'],
       ['Pourquoi nous le recueillons', 'Pour répondre à vos questions, vous renseigner sur une pièce et fixer votre rendez-vous. Nous ne l’utilisons à aucune autre fin, et nous ne le vendons ni ne le louons.'],
       ['Qui y a accès', 'Seulement l’équipe MtlMaison. Si vous nous écrivez sur Instagram ou TikTok, ces plateformes traitent votre message selon leurs propres politiques.'],
@@ -494,8 +494,8 @@ function pageHome() {
   var news = ITEMS.filter(function (i) { return i.isNew; }).slice(0, 8);
   if (!news.length) news = ITEMS.slice(0, 8);
   var tiles = CATS.map(function (c) { return '<a class="tile fx" href="#/c/' + c + '"><span class="sq" style="color:var(--caramel)">' + ico(c, 72, 1) + '</span><span class="nm">' + t(c) + '</span><span class="ds">' + t(c + '_d') + '</span></a>'; }).join('');
-  var tag = '<span class="tagmark"><span class="tagsway"><svg viewBox="0 0 300 300" overflow="visible" aria-hidden="true"><defs><filter id="rrHero" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>' +
-    '<g class="tg-body" filter="url(#rrHero)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M 112 34 L 188 34 L 234 80 L 234 284 L 66 284 L 66 80 Z" stroke="#A3643A" stroke-width="6"/><circle pathLength="1" cx="150" cy="66" r="7" stroke="#A3643A" stroke-width="3"/></g>' +
+  var tag = '<span class="tagmark"><span class="tagsway"><svg viewBox="0 0 300 300" overflow="visible" aria-hidden="true" shape-rendering="geometricPrecision">' +
+    '<g class="tg-body" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M 112 34 L 188 34 L 234 80 L 234 284 L 66 284 L 66 80 Z" stroke="#A3643A" stroke-width="6"/><circle pathLength="1" cx="150" cy="66" r="7" stroke="#A3643A" stroke-width="3"/></g>' +
     '<g class="tg-thread"><path class="th" pathLength="1" d="M 150 59 C 138 40, 152 24, 162 32 C 170 38, 160 46, 168 42 C 178 36, 176 22, 190 22 C 200 22, 198 30, 207 27 C 212 25, 214 22, 218 21" fill="none" stroke="#A3643A" stroke-width="2" stroke-linecap="round"/>' +
     '<g class="tg-needle"><g transform="translate(214 22) rotate(-15)"><path d="M0 -2.3 L30 -0.9 L41 0 L30 0.9 L0 2.3 Q-3.5 0 0 -2.3 Z" fill="#2A1E17"/><ellipse cx="4.6" cy="0" rx="2.5" ry="0.85" style="fill:var(--sand)"/></g><path class="tg-tail" d="M 219 21 C 223 23, 223 27, 220 30" fill="none" stroke="#A3643A" stroke-width="2" stroke-linecap="round"/></g></g></svg>' +
     '<span class="mono" role="img" aria-label="MM"><span>M</span><span>M</span></span></span></span><img class="hero-name" src="assets/mtlmaison-name.png" alt="MtlMaison">';
