@@ -359,7 +359,7 @@ function card(it) {
   var on = isFav(it.id), inC = isInCart(it.id);
   return '<article class="card"><a class="open" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.sale ? '<span class="new sale">' + t('saleBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</span>' +
     '<span class="brand">' + esc(it.brand) + '</span><span class="pname"><span>' + esc(it.name) + '</span>' + (lvlOf(it) ? '<span class="ptag-in" role="img" aria-label="' + lvlLabel(lvlOf(it)) + '">' + ptag(lvlOf(it)) + '</span>' : '') + '</span>' +
-    '<span class="meta">' + esc(it.size) + (it.condition ? ' · ' + esc(it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('orderIt') + '</em>' : t('priceReq')) + '</span></a>' +
+    '<span class="meta">' + esc(it.size) + ((it.cond || it.condition) ? ' · ' + esc(it.cond ? t('c_' + it.cond) : it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('orderIt') + '</em>' : t('priceReq')) + '</span></a>' +
     '<button class="heart" data-act="fav" data-id="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? t('removeFav') : t('addFav')) + ': ' + esc(it.name) + '" style="color:' + (on ? 'var(--caramel)' : 'var(--espresso)') + '">' + ico('heart', 22, 1.6, on ? 'currentColor' : 'none') + '</button>' +
     '<button class="ask cartbtn' + (inC ? ' in' : '') + '" data-act="cart" data-id="' + esc(it.id) + '" aria-pressed="' + inC + '">' + (inC ? ico('check', 16, 1.8) + ' ' + t('inCart') : ico('bag', 16, 1.5) + ' ' + t(isOut(it) ? 'orderItBtn' : 'addCart')) + '</button></article>';
 }
@@ -557,22 +557,47 @@ function pageHome() {
 
 Object.assign(T.en, {"filters": "Filters", "f_who": "Who it’s for", "f_type": "Type", "f_q": "Quality", "f_lvl": "Price", "f_size": "Size", "f_brand": "Brand", "f_avail": "Availability", "inStock": "In stock", "canOrder": "We can order it", "clearAll": "Clear all", "fShow": "Show", "remove": "Remove", "sortLo": "Price: low to high", "sortHi": "Price: high to low", "q_prestige": "Prestige", "q_signature": "Signature", "q_essential": "Essential", "q_prestige_d": "Our finest pieces, top quality", "q_signature_d": "Very high quality", "q_essential_d": "Good quality, everyday luxury", "ty_sweaters": "Sweaters", "ty_cardigans": "Cardigans", "ty_shirts": "Shirts", "ty_tshirts": "T-shirts", "ty_hoodies": "Hoodies", "ty_trousers": "Trousers", "ty_jeans": "Jeans", "ty_skirts": "Skirts", "ty_shorts": "Shorts", "ty_coats": "Coats", "ty_puffers": "Puffers", "ty_blazers": "Blazers", "ty_leather": "Leather jackets", "ty_heels": "Heels", "ty_boots": "Boots", "ty_sneakers": "Sneakers", "ty_dress": "Dress shoes", "ty_loafers": "Loafers", "ty_sandals": "Sandals", "ty_handbags": "Handbags", "ty_crossbody": "Crossbody", "ty_totes": "Totes", "ty_clutches": "Clutches", "ty_briefcases": "Briefcases", "qualityLbl": "Quality"});
 Object.assign(T.fr, {"filters": "Filtres", "f_who": "Pour qui", "f_type": "Type", "f_q": "Qualité", "f_lvl": "Prix", "f_size": "Taille", "f_brand": "Marque", "f_avail": "Disponibilité", "inStock": "En stock", "canOrder": "On peut la commander", "clearAll": "Tout effacer", "fShow": "Voir", "remove": "Retirer", "sortLo": "Prix : du plus bas au plus élevé", "sortHi": "Prix : du plus élevé au plus bas", "q_prestige": "Prestige", "q_signature": "Signature", "q_essential": "Essentiel", "q_prestige_d": "Nos plus belles pièces, qualité supérieure", "q_signature_d": "Très haute qualité", "q_essential_d": "Belle qualité, luxe au quotidien", "ty_sweaters": "Chandails", "ty_cardigans": "Cardigans", "ty_shirts": "Chemises", "ty_tshirts": "T-shirts", "ty_hoodies": "Kangourous", "ty_trousers": "Pantalons", "ty_jeans": "Jeans", "ty_skirts": "Jupes", "ty_shorts": "Shorts", "ty_coats": "Manteaux", "ty_puffers": "Doudounes", "ty_blazers": "Blazers", "ty_leather": "Vestes en cuir", "ty_heels": "Talons", "ty_boots": "Bottes", "ty_sneakers": "Espadrilles", "ty_dress": "Chaussures habillées", "ty_loafers": "Mocassins", "ty_sandals": "Sandales", "ty_handbags": "Sacs à main", "ty_crossbody": "Bandoulière", "ty_totes": "Fourre-tout", "ty_clutches": "Pochettes", "ty_briefcases": "Porte-documents", "qualityLbl": "Qualité"});
+Object.assign(T.en, {"f_color": "Colour", "f_cond": "Condition", "fMore": "Show more brands", "fLess": "Show fewer", "av_in": "In stock", "av_order": "We can order it", "av_sale": "On sale", "av_newin": "New arrivals", "sg_letter": "Letter sizes (US / Canada)", "sg_womenNum": "Women’s numbers (US / Canada)", "sg_menWaist": "Men’s waist (inches)", "sg_menChest": "Men’s jacket (chest)", "sg_womenShoe": "Women’s shoes (US / Canada)", "sg_menShoe": "Men’s shoes (US / Canada)", "sg_one": "One size", "sg_all": "Sizes", "sg_other": "Other sizes", "c_nwt": "New with tags", "c_nwot": "New without tags", "c_excellent": "Excellent", "c_verygood": "Very good", "c_good": "Good", "co_black": "Black", "co_white": "White", "co_cream": "Cream", "co_beige": "Beige", "co_camel": "Camel", "co_brown": "Brown", "co_grey": "Grey", "co_navy": "Navy", "co_blue": "Blue", "co_green": "Green", "co_red": "Red", "co_burgundy": "Burgundy", "co_pink": "Pink", "co_purple": "Purple", "co_yellow": "Yellow", "co_orange": "Orange", "co_gold": "Gold", "co_silver": "Silver", "co_multi": "Multicolour", "ty_polos": "Polos", "ty_tanks": "Tank tops", "ty_crop": "Crop tops", "ty_leggings": "Leggings", "ty_joggers": "Sweatpants & joggers", "ty_parkas": "Parkas", "ty_trench": "Trench coats", "ty_denim": "Denim jackets", "ty_bombers": "Bombers", "ty_vests": "Vests", "ty_flats": "Flats", "ty_mules": "Mules", "ty_shoulder": "Shoulder bags", "ty_mini": "Mini bags", "ty_backpacks": "Backpacks", "ty_beltbags": "Belt bags", "ty_travel": "Travel & weekender", "ty_hoodies": "Sweatshirts & hoodies", "ty_shirts": "Shirts & blouses", "ty_sweaters": "Sweaters & knits", "ty_heels": "Heels & pumps"});
+Object.assign(T.fr, {"f_color": "Couleur", "f_cond": "État", "fMore": "Voir plus de marques", "fLess": "Voir moins", "av_in": "En stock", "av_order": "On peut la commander", "av_sale": "En solde", "av_newin": "Nouveautés", "sg_letter": "Tailles lettres (É.-U. / Canada)", "sg_womenNum": "Tailles femmes (É.-U. / Canada)", "sg_menWaist": "Tour de taille homme (pouces)", "sg_menChest": "Veston homme (poitrine)", "sg_womenShoe": "Chaussures femmes (É.-U. / Canada)", "sg_menShoe": "Chaussures hommes (É.-U. / Canada)", "sg_one": "Taille unique", "sg_all": "Tailles", "sg_other": "Autres tailles", "c_nwt": "Neuf avec étiquettes", "c_nwot": "Neuf sans étiquettes", "c_excellent": "Excellent", "c_verygood": "Très bon", "c_good": "Bon", "co_black": "Noir", "co_white": "Blanc", "co_cream": "Crème", "co_beige": "Beige", "co_camel": "Camel", "co_brown": "Brun", "co_grey": "Gris", "co_navy": "Marine", "co_blue": "Bleu", "co_green": "Vert", "co_red": "Rouge", "co_burgundy": "Bourgogne", "co_pink": "Rose", "co_purple": "Mauve", "co_yellow": "Jaune", "co_orange": "Orange", "co_gold": "Doré", "co_silver": "Argenté", "co_multi": "Multicolore", "ty_polos": "Polos", "ty_tanks": "Camisoles", "ty_crop": "Hauts courts", "ty_leggings": "Leggings", "ty_joggers": "Pantalons de jogging", "ty_parkas": "Parkas", "ty_trench": "Trench", "ty_denim": "Vestes en jean", "ty_bombers": "Blousons aviateur", "ty_vests": "Vestes sans manches", "ty_flats": "Ballerines", "ty_mules": "Mules", "ty_shoulder": "Sacs à l’épaule", "ty_mini": "Mini-sacs", "ty_backpacks": "Sacs à dos", "ty_beltbags": "Sacs banane", "ty_travel": "Voyage et week-end", "ty_hoodies": "Kangourous et cotons ouatés", "ty_shirts": "Chemises et blouses", "ty_sweaters": "Chandails et tricots", "ty_heels": "Talons et escarpins"});
 var QUAL = ['prestige', 'signature', 'essential'];
-var TYPES = { tops: ['sweaters', 'cardigans', 'shirts', 'tshirts', 'hoodies'], bottoms: ['trousers', 'jeans', 'skirts', 'shorts'], jackets: ['coats', 'puffers', 'blazers', 'leather'],
-  shoes: ['heels', 'boots', 'sneakers', 'dress', 'loafers', 'sandals'], purses: ['handbags', 'crossbody', 'totes', 'clutches', 'briefcases'] };
+var TYPES = { tops: ['sweaters', 'cardigans', 'shirts', 'tshirts', 'polos', 'hoodies', 'tanks', 'crop'],
+  bottoms: ['trousers', 'jeans', 'skirts', 'shorts', 'leggings', 'joggers'],
+  jackets: ['coats', 'puffers', 'parkas', 'trench', 'blazers', 'leather', 'denim', 'bombers', 'vests'],
+  shoes: ['heels', 'boots', 'sneakers', 'dress', 'loafers', 'flats', 'mules', 'sandals'],
+  purses: ['handbags', 'shoulder', 'crossbody', 'totes', 'clutches', 'mini', 'backpacks', 'beltbags', 'briefcases', 'travel'] };
+var SZ_L = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'], SZ_WN = ['00', '0', '2', '4', '6', '8', '10', '12', '14', '16'], SZ_MW = ['28', '29', '30', '31', '32', '33', '34', '36', '38', '40'],
+  SZ_MC = ['36', '38', '40', '42', '44', '46'], SZ_WS = ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '11'], SZ_MS = ['7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11', '11.5', '12', '13'];
+function pre(p, a) { return a.map(function (v) { return p + v; }); }
+var SIZES = { tops: [['sg_letter', SZ_L]], jackets: [['sg_letter', SZ_L], ['sg_menChest', SZ_MC]], bottoms: [['sg_letter', SZ_L], ['sg_womenNum', SZ_WN], ['sg_menWaist', SZ_MW]],
+  shoes: [['sg_womenShoe', pre('w:', SZ_WS)], ['sg_menShoe', pre('m:', SZ_MS)]], purses: [['sg_one', ['One size']]], accessories: [['sg_letter', ['XS', 'S', 'M', 'L', 'XL']], ['sg_one', ['One size']]] };
+var COLORS = [['black', '#1A1A1A'], ['white', '#FFFFFF'], ['cream', '#EFE3CC'], ['beige', '#D8C3A0'], ['camel', '#B88A5A'], ['brown', '#6E4428'], ['grey', '#9A9A9A'], ['navy', '#1E2B4A'], ['blue', '#3E6FB0'],
+  ['green', '#4E7A4A'], ['red', '#B23A33'], ['burgundy', '#6E1F2B'], ['pink', '#E5A3B5'], ['purple', '#6E4A8E'], ['yellow', '#E3C24B'], ['orange', '#D9783B'], ['gold', '#C9A24B'], ['silver', '#C4C4C4'], ['multi', 'conic-gradient(#B23A33,#E3C24B,#4E7A4A,#3E6FB0,#6E4A8E,#B23A33)']];
+var CONDS = ['nwt', 'nwot', 'excellent', 'verygood', 'good'];
+var BRANDS = ['Acne Studios', 'Alexander McQueen', 'Arc\'teryx', 'Balenciaga', 'Bottega Veneta', 'Burberry', 'Canada Goose', 'Cartier', 'Celine', 'Chanel', 'Christian Louboutin', 'Coach', 'Dior', 'Fendi', 'Givenchy',
+  'Golden Goose', 'Gucci', 'Hermès', 'Jimmy Choo', 'Kate Spade', 'Loewe', 'Louis Vuitton', 'Mackage', 'Max Mara', 'Michael Kors', 'Miu Miu', 'Moncler', 'Off-White', 'Prada', 'Ralph Lauren', 'Ray-Ban', 'Rolex',
+  'Saint Laurent', 'Stuart Weitzman', 'Tom Ford', 'Tory Burch', 'Valentino', 'Versace'];
 function typeOf(it) { return it.cat === 'accessories' ? it.sub : it.type; }
-function fEmpty() { return { size: [], lvl: [], q: [], brand: [], type: [], avail: [] }; }
+function fEmpty() { return { size: [], lvl: [], q: [], brand: [], type: [], color: [], cond: [], avail: [] }; }
+function sizeKey(it) { return it.cat === 'shoes' ? (it.gender === 'men' ? 'm:' : 'w:') + it.size : it.size; }
+function fVal(it, k) { return k === 'size' ? sizeKey(it) : k === 'lvl' ? String(lvlOf(it)) : k === 'q' ? it.quality : k === 'brand' ? it.brand : k === 'type' ? typeOf(it) : k === 'color' ? it.color : k === 'cond' ? it.cond : null; }
+function availOk(it, v) { return v === 'in' ? !isOut(it) : v === 'order' ? isOut(it) : v === 'sale' ? !!it.sale : v === 'newin' ? !!it.isNew : false; }
 function fMatch(it, f, skip) {
-  function ok(k, v) { return skip === k || !f[k].length || f[k].indexOf(v) > -1; }
-  return ok('size', it.size) && ok('lvl', String(lvlOf(it))) && ok('q', it.quality) && ok('brand', it.brand) && ok('type', typeOf(it)) && ok('avail', isOut(it) ? 'order' : 'in');
+  for (var k in f) {
+    if (k === skip || !f[k].length) continue;
+    if (k === 'avail') { if (!f.avail.some(function (v) { return availOk(it, v); })) return false; }
+    else if (f[k].indexOf(fVal(it, k)) < 0) return false;
+  }
+  return true;
 }
 function fCount(f) { var n = 0; for (var k in f) n += f[k].length; return n; }
 function fLabel(k, v) {
   if (k === 'lvl') return new Array(+v + 1).join('$');
   if (k === 'q') return t('q_' + v);
   if (k === 'type') return t(SUBS.indexOf(v) > -1 ? v : 'ty_' + v);
-  if (k === 'avail') return t(v === 'in' ? 'inStock' : 'canOrder');
-  if (k === 'size') return t('size') + ' ' + v;
+  if (k === 'avail') return t('av_' + v);
+  if (k === 'color') return t('co_' + v);
+  if (k === 'cond') return t('c_' + v);
+  if (k === 'size') return t('size') + ' ' + (v.indexOf('w:') === 0 ? v.slice(2) + ' · ' + t('women') : v.indexOf('m:') === 0 ? v.slice(2) + ' · ' + t('men') : v);
   return v;
 }
 function sortItems(list) {
@@ -582,34 +607,40 @@ function sortItems(list) {
   return l;
 }
 function fPanel(cat, sub, base, f, shownN) {
-  function opts(k, values, render) {
-    var vals = values.filter(function (v) { return base.some(function (i) { return fMatch(i, { size: [], lvl: [], q: [], brand: [], type: [], avail: [] }, null) && (k === 'size' ? i.size : k === 'lvl' ? String(lvlOf(i)) : k === 'q' ? i.quality : k === 'brand' ? i.brand : k === 'type' ? typeOf(i) : (isOut(i) ? 'order' : 'in')) === v; }); });
-    if (vals.length < 2 && !(f[k].length)) return '';
-    return '<section class="fp-sec"><h3>' + t('f_' + k) + '</h3><div class="fp-opts' + (k === 'q' ? ' col' : '') + '">' + vals.map(function (v) {
-      var on = f[k].indexOf(v) > -1;
-      var n = base.filter(function (i) { var g = {}; for (var x in f) g[x] = f[x]; g[k] = [v]; return fMatch(i, g, null); }).length;
-      return '<button type="button" class="fp-o' + (on ? ' on' : '') + (k === 'lvl' ? ' tag' : '') + '" data-act="f-t" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '') + '>' + render(v) + '<em>' + n + '</em></button>';
-    }).join('') + '</div></section>';
+  function cnt(k, v) { var g = {}; for (var x in f) g[x] = f[x]; g[k] = [v]; return base.filter(function (i) { return fMatch(i, g, null); }).length; }
+  function btn(k, v, inner, cls) {
+    var on = f[k].indexOf(v) > -1, n = cnt(k, v);
+    return '<button type="button" class="fp-o' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-act="f-t" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"' + (!on && !n ? ' disabled' : '') + '>' + inner + '<em>' + n + '</em></button>';
   }
-  var who = GCATS.indexOf(cat) > -1 ? '<section class="fp-sec"><h3>' + t('f_who') + '</h3><div class="fp-opts">' + ['', 'women', 'men'].map(function (g) {
-    var on = (sub || '') === g; return '<a class="fp-o' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 30) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') + '</div></section>' : '';
-  var sizes = [], brands = [];
-  base.forEach(function (i) { if (i.size && sizes.indexOf(i.size) < 0) sizes.push(i.size); if (i.brand && brands.indexOf(i.brand) < 0) brands.push(i.brand); });
-  brands.sort();
-  var types = cat === 'accessories' ? SUBS : (TYPES[cat] || []).concat([]);
-  if (!TYPES[cat] && cat !== 'accessories') { types = []; base.forEach(function (i) { var ty = typeOf(i); if (ty && types.indexOf(ty) < 0) types.push(ty); }); }
-  var body = who +
-    opts('type', types, function (v) { return '<span>' + fLabel('type', v) + '</span>'; }) +
-    opts('q', QUAL, function (v) { return '<span class="q"><strong>' + t('q_' + v) + '</strong><small>' + t('q_' + v + '_d') + '</small></span>'; }) +
-    opts('lvl', ['1', '2', '3'], function (v) { return ptag(+v); }) +
-    opts('size', sizes, function (v) { return '<span>' + esc(v) + '</span>'; }) +
-    opts('brand', brands, function (v) { return '<span>' + esc(v) + '</span>'; }) +
-    opts('avail', ['in', 'order'], function (v) { return '<span>' + fLabel('avail', v) + '</span>'; }) +
-    '<section class="fp-sec"><h3>' + t('sort') + '</h3><div class="fp-opts">' + [['new', 'sortNew'], ['lo', 'sortLo'], ['hi', 'sortHi'], ['az', 'sortAz']].map(function (o) {
-      var on = (S.sort || 'new') === o[0]; return '<button type="button" class="fp-o' + (on ? ' on' : '') + '" data-act="f-sort" data-v="' + o[0] + '" aria-pressed="' + on + '"><span>' + t(o[1]) + '</span></button>'; }).join('') + '</div></section>';
+  function sec(k, html, extra) { return '<section class="fp-sec"><h3>' + t('f_' + k) + (f[k] && f[k].length ? '<span class="fp-n">' + f[k].length + '</span>' : '') + '</h3>' + html + (extra || '') + '</section>'; }
+  function row(k, vals, render, cls) { return '<div class="fp-opts' + (cls ? ' ' + cls : '') + '">' + vals.map(function (v) { return btn(k, v, render(v)); }).join('') + '</div>'; }
+  var html = '';
+  if (GCATS.indexOf(cat) > -1) html += '<section class="fp-sec"><h3>' + t('f_who') + '</h3><div class="fp-opts">' + ['', 'women', 'men'].map(function (g) {
+    var on = (sub || '') === g; return '<a class="fp-o' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 30) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') + '</div></section>';
+  var types = cat === 'accessories' ? SUBS : TYPES[cat];
+  if (!types) { types = []; Object.keys(TYPES).forEach(function (c) { TYPES[c].forEach(function (ty) { if (types.indexOf(ty) < 0) types.push(ty); }); }); SUBS.forEach(function (x) { types.push(x); }); types = types.filter(function (ty) { return cnt('type', ty) || f.type.indexOf(ty) > -1; }); }
+  html += sec('type', row('type', types, function (v) { return '<span>' + fLabel('type', v) + '</span>'; }));
+  html += sec('q', row('q', QUAL, function (v) { return '<span class="q"><strong>' + t('q_' + v) + '</strong><small>' + t('q_' + v + '_d') + '</small></span>'; }, 'col'));
+  html += sec('lvl', row('lvl', ['1', '2', '3'], function (v) { return ptag(+v); }));
+  var groups = SIZES[cat];
+  if (!groups) { var all = []; base.forEach(function (i) { var k = sizeKey(i); if (k && all.indexOf(k) < 0) all.push(k); }); groups = [['sg_all', all]]; }
+  var known = []; groups.forEach(function (g) { known = known.concat(g[1]); });
+  var other = []; base.forEach(function (i) { var k = sizeKey(i); if (k && known.indexOf(k) < 0 && other.indexOf(k) < 0) other.push(k); });
+  if (other.length) groups = groups.concat([['sg_other', other]]);
+  html += sec('size', groups.map(function (g) { return (groups.length > 1 ? '<p class="fp-sub">' + t(g[0]) + '</p>' : '') + row('size', g[1], function (v) { return '<span>' + esc(v.replace(/^[wm]:/, '')) + '</span>'; }, 'sz'); }).join(''));
+  html += sec('color', '<div class="fp-opts sw">' + COLORS.map(function (c) { return btn('color', c[0], '<i style="background:' + c[1] + '"></i><span>' + t('co_' + c[0]) + '</span>', 'swc'); }).join('') + '</div>');
+  html += sec('cond', row('cond', CONDS, function (v) { return '<span>' + t('c_' + v) + '</span>'; }));
+  var brands = BRANDS.slice(); base.forEach(function (i) { if (i.brand && brands.indexOf(i.brand) < 0) brands.push(i.brand); });
+  brands.sort(function (x, y) { return (cnt('brand', y) - cnt('brand', x)) || x.localeCompare(y); });
+  f.brand.forEach(function (b) { var ix = brands.indexOf(b); if (ix > 9) { brands.splice(ix, 1); brands.unshift(b); } });
+  var shownB = S.fMoreB ? brands : brands.slice(0, 10);
+  html += sec('brand', row('brand', shownB, function (v) { return '<span>' + esc(v) + '</span>'; }), brands.length > 10 ? '<button type="button" class="btn-link fp-more" data-act="f-moreb">' + (S.fMoreB ? t('fLess') : t('fMore') + ' (' + (brands.length - 10) + ')') + '</button>' : '');
+  html += sec('avail', '<div class="fp-opts">' + ['in', 'order', 'sale', 'newin'].map(function (v) { return btn('avail', v, '<span>' + t('av_' + v) + '</span>'); }).join('') + '</div>');
+  html += '<section class="fp-sec"><h3>' + t('sort') + '</h3><div class="fp-opts">' + [['new', 'sortNew'], ['lo', 'sortLo'], ['hi', 'sortHi'], ['az', 'sortAz']].map(function (o) {
+    var on = (S.sort || 'new') === o[0]; return '<button type="button" class="fp-o' + (on ? ' on' : '') + '" data-act="f-sort" data-v="' + o[0] + '" aria-pressed="' + on + '"><span>' + t(o[1]) + '</span></button>'; }).join('') + '</div></section>';
   return '<div class="fp-wrap' + (S.fAnim ? ' anim' : '') + '"><div class="fp-back" data-act="f-close"></div><aside class="fpanel" role="dialog" aria-modal="true" aria-labelledby="fp-h">' +
     '<div class="fp-head"><h2 id="fp-h">' + ico('filter', 22, 1.5) + t('filters') + '</h2><button type="button" class="fp-x" data-act="f-close" aria-label="' + t('armX') + '">' + ico('close', 22, 1.6) + '</button></div>' +
-    '<div class="fp-body">' + body + '</div>' +
+    '<div class="fp-body">' + html + '</div>' +
     '<div class="fp-foot"><button type="button" class="btn-link" data-act="f-clear"' + (fCount(f) ? '' : ' disabled') + '>' + t('clearAll') + '</button><button type="button" class="btn" data-act="f-close">' + t('fShow') + ' ' + plural(shownN) + '</button></div></aside></div>';
 }
 function pageCat(r) {
@@ -622,7 +653,7 @@ function pageCat(r) {
     if (sub && SUBS.indexOf(sub) > -1) { list = list.filter(function (i) { return i.sub === sub; }); title = t(sub); parts = [[t(cat), '#/c/' + cat], [title]]; }
     else if (sub === 'women' || sub === 'men') { list = list.filter(function (i) { return !i.gender || i.gender === sub || i.gender === 'unisex'; }); title = t(cat) + ' · ' + t(sub); parts = [[t(cat), '#/c/' + cat], [t(sub)]]; }
   } else return page404();
-  if (S.fCat !== cat) { S.f = fEmpty(); S.fCat = cat; }
+  if (S.fCat !== cat) { S.f = fEmpty(); S.fCat = cat; S.fOpen = false; S.fMoreB = false; }
   var f = S.f, shown = sortItems(list.filter(function (i) { return fMatch(i, f, null); }));
   var icoName = (SUBS.indexOf(sub) > -1 && sub) || (CATS.indexOf(cat) > -1 ? cat : cat === 'new' ? 'new' : cat === 'classics' ? 'star' : cat === 'sale' ? 'tag' : 'all');
   var quick = GCATS.indexOf(cat) > -1 ? ['', 'women', 'men'].map(function (g) { var on = (sub || '') === g; return '<a class="chip' + (on ? ' on' : '') + '" href="#/c/' + cat + (g ? '/' + g : '') + '" aria-current="' + (on ? 'page' : 'false') + '">' + (g ? riso(cat + (g === 'men' ? '_m' : '_w'), 24) : '') + '<span>' + t(g || 'allGender') + '</span></a>'; }).join('') : '';
@@ -659,7 +690,7 @@ function pageItem(r) {
   return '<main id="main" tabindex="-1" class="wrap page">' + crumbs(parts) +
     '<div class="item-wrap"><div class="gallery"><div class="ph" style="aspect-ratio:4/5">' + main + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</div>' + thumbs + '</div>' +
     '<div class="info"><p class="brand" style="margin:0">' + esc(it.brand) + '</p><h1>' + esc(it.name) + '</h1><div class="pline">' + (lvlOf(it) ? '<span role="img" aria-label="' + lvlLabel(lvlOf(it)) + '">' + ptag(lvlOf(it)) + '</span>' : '') + '<p class="serif" style="margin:0;font-size:28px">' + t('priceReq') + '</p></div>' + (lvlOf(it) ? '<p class="muted lvl-note">' + t('lvlNote') + ' <a href="#/how">' + t('lvlMore') + '</a></p>' : '') +
-    '<dl><dt>' + t('size') + '</dt><dd>' + esc(it.size) + '</dd><dt>' + t('condition') + '</dt><dd>' + esc(it.condition) + '</dd>' + (it.quality ? '<dt>' + t('qualityLbl') + '</dt><dd>' + t('q_' + it.quality) + '</dd>' : '') + '<dt>' + t('category') + '</dt><dd>' + esc(catLabel(it)) + '</dd><dt>' + t('ref') + '</dt><dd>' + esc(it.id) + '</dd></dl>' +
+    '<dl><dt>' + t('size') + '</dt><dd>' + esc(it.size) + '</dd><dt>' + t('condition') + '</dt><dd>' + esc(it.cond ? t('c_' + it.cond) : it.condition) + '</dd>' + (it.color ? '<dt>' + t('f_color') + '</dt><dd>' + t('co_' + it.color) + '</dd>' : '') + (it.quality ? '<dt>' + t('qualityLbl') + '</dt><dd>' + t('q_' + it.quality) + '</dd>' : '') + '<dt>' + t('category') + '</dt><dd>' + esc(catLabel(it)) + '</dd><dt>' + t('ref') + '</dt><dd>' + esc(it.id) + '</dd></dl>' +
     (it.details ? '<p class="muted" style="margin:0">' + esc(it.details) + '</p>' : '') +
     '<div class="inc"><h2 class="inc-h">' + ico('bag', 20, 1.5) + t('incT') + '</h2>' + incl + '</div>' +
     (isOut(it) ? '<div class="outbox"><span class="fx" style="color:var(--caramel)">' + ico('truck', 26, 1.4) + '</span><div><strong>' + t('outT') + '</strong><p>' + t('outP') + '</p></div></div>' : '') +
@@ -733,7 +764,7 @@ function cartBtn() {
   return '<a class="icon-btn" href="#/cart" aria-label="' + t('cart') + (cart.length ? ' (' + cart.length + ')' : '') + '">' + ico('bag', 24) + (cart.length ? '<span class="badge">' + cart.length + '</span>' : '') + '</a>';
 }
 function cartRow(it) {
-  return '<div class="cart-row"><a class="cart-th" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + '</span></a><div class="cart-info"><span class="brand" style="margin:0">' + esc(it.brand) + '</span><a class="pname" href="#/p/' + encodeURIComponent(it.id) + '" style="color:inherit;text-decoration:none">' + esc(it.name) + '</a><span class="meta">' + esc(it.size) + (it.condition ? ' · ' + esc(it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('specialTag') + '</em>' : t('priceReq')) + '</span></div>' +
+  return '<div class="cart-row"><a class="cart-th" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + '</span></a><div class="cart-info"><span class="brand" style="margin:0">' + esc(it.brand) + '</span><a class="pname" href="#/p/' + encodeURIComponent(it.id) + '" style="color:inherit;text-decoration:none">' + esc(it.name) + '</a><span class="meta">' + esc(it.size) + ((it.cond || it.condition) ? ' · ' + esc(it.cond ? t('c_' + it.cond) : it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('specialTag') + '</em>' : t('priceReq')) + '</span></div>' +
     '<button class="icon-btn" data-act="cart-remove" data-id="' + esc(it.id) + '" aria-label="' + t('removeCart') + ': ' + esc(it.name) + '">' + ico('trash', 22, 1.4) + '</button></div>';
 }
 function cartFieldHtml(id, label, type, extra) {
@@ -996,6 +1027,7 @@ document.addEventListener('click', function (ev) {
   else if (a === 'lvl') { S.lvl = +el.getAttribute('data-n') || 0; render(true); }
   else if (a === 'f-open') { S.fOpen = true; S.fAnim = true; render(true); S.fAnim = false; var fb = document.querySelector('.fp-x'); if (fb) fb.focus(); }
   else if (a === 'f-close') { var w = document.querySelector('.fp-wrap'); if (w) { w.classList.add('out'); setTimeout(function () { S.fOpen = false; render(true); var ob = document.querySelector('.fbtn'); if (ob) ob.focus(); }, 260); } }
+  else if (a === 'f-moreb') { S.fMoreB = !S.fMoreB; var bd0 = document.querySelector('.fp-body'), sc0 = bd0 ? bd0.scrollTop : 0; render(true); var nb0 = document.querySelector('.fp-body'); if (nb0) nb0.scrollTop = sc0; }
   else if (a === 'f-t' || a === 'f-clear' || a === 'f-sort') {
     var k = el.getAttribute('data-k'), v = el.getAttribute('data-v');
     if (a === 'f-clear') S.f = fEmpty(); else if (a === 'f-sort') S.sort = v; else { var arr = S.f[k], ix = arr.indexOf(v); if (ix > -1) arr.splice(ix, 1); else arr.push(v); }
