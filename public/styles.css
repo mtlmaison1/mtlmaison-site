@@ -688,11 +688,5 @@ main.enter{animation:pageIn .5s ease backwards}
 .arm-acc.is-open .arm-front{transform:translateY(14px)}
 .arm-acc .arm-tray{left:70px;right:70px}
 .arm-front:focus-visible{outline:2px solid var(--caramel);outline-offset:-4px}
-/* a gentle nudge right after the doors open, so people see the drawers move */
-@keyframes armNudge{0%,100%{transform:none}45%{transform:translateY(9px)}}
-.arm-sec.on .arm-d:not(.is-open):not(:hover) .arm-front{animation:armNudge .9s ease-in-out 2.3s 1 both}
-.arm-sec.on .arm-drawers .arm-d:nth-child(2):not(.is-open):not(:hover) .arm-front{animation-delay:2.5s}
-.arm-sec.on .arm-drawers .arm-d:nth-child(3):not(.is-open):not(:hover) .arm-front{animation-delay:2.7s}
-@media (prefers-reduced-motion:reduce){.arm-sec.on .arm-front{animation:none!important}}
 .arm-stage.pulled .arm-acc{opacity:.4}
 .new.sale{background:var(--caramel)}
