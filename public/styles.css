@@ -690,3 +690,24 @@ main.enter{animation:pageIn .5s ease backwards}
 .arm-front:focus-visible{outline:2px solid var(--caramel);outline-offset:-4px}
 .arm-stage.pulled .arm-acc{opacity:.4}
 .new.sale{background:var(--caramel)}
+
+/* armoire panel v2: one window for rail, shelf and drawers */
+button.arm-it{border:0;padding:0;background:none;cursor:pointer;font:inherit}
+.arm-it.is-lift svg{transform:translateY(-8px)}
+.arm-panel{left:50px;top:90px;width:658px;min-height:420px;padding:30px 34px;gap:30px;z-index:9}
+.arm-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--espresso);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arm-x:hover{background:var(--sand)}
+.arm-big{flex:none;display:flex;align-items:center;justify-content:center;width:200px}
+.arm-big.shelf svg{width:200px;height:auto}
+.arm-accart{display:grid;grid-template-columns:repeat(2,74px);gap:16px}
+.arm-gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.arm-gc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 10px 14px;background:var(--linen);box-shadow:inset 0 0 0 1px var(--line);color:var(--espresso);text-decoration:none;font-family:var(--serif);font-size:22px;transition:box-shadow .3s,transform .3s,background .3s}
+.arm-gc svg{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.arm-gc:hover,.arm-gc:focus-visible{background:var(--paper);box-shadow:inset 0 0 0 1px var(--caramel),0 14px 20px -14px rgba(42,30,23,.45);transform:translateY(-3px)}
+.arm-gc:hover svg{transform:scale(1.06)}
+.arm-gc.sm{font-size:14px;padding:12px 6px 10px;gap:6px;font-family:var(--sans)}
+.arm-subs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.arm-mini .ph svg{overflow:visible}
+.gchips{margin:-4px 0 4px}.gchips .chip{display:inline-flex;align-items:center;gap:8px}
+.arm-big .arm-accart svg{width:74px;height:74px}
+.arm-big svg rect[style*="--muted"]{display:none}
