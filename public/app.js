@@ -352,8 +352,8 @@ function ptagHang(n) {
 }
 function card(it) {
   var on = isFav(it.id), inC = isInCart(it.id);
-  return '<article class="card"><a class="open" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + (lvlOf(it) ? ptagHang(lvlOf(it)) : '') + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</span>' +
-    '<span class="brand">' + esc(it.brand) + '</span><span class="pname">' + esc(it.name) + '</span>' +
+  return '<article class="card"><a class="open" href="#/p/' + encodeURIComponent(it.id) + '"><span class="ph">' + photoOf(it) + (isOut(it) ? '<span class="new out">' + t('outBadge') + '</span>' : it.isNew ? '<span class="new">' + t('new') + '</span>' : '') + '</span>' +
+    '<span class="brand">' + esc(it.brand) + '</span><span class="pname"><span>' + esc(it.name) + '</span>' + (lvlOf(it) ? '<span class="ptag-in" role="img" aria-label="' + lvlLabel(lvlOf(it)) + '">' + ptag(lvlOf(it)) + '</span>' : '') + '</span>' +
     '<span class="meta">' + esc(it.size) + (it.condition ? ' · ' + esc(it.condition) : '') + '<br>' + (isOut(it) ? '<em class="special-tag">' + t('orderIt') + '</em>' : t('priceReq')) + '</span></a>' +
     '<button class="heart" data-act="fav" data-id="' + esc(it.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? t('removeFav') : t('addFav')) + ': ' + esc(it.name) + '" style="color:' + (on ? 'var(--caramel)' : 'var(--espresso)') + '">' + ico('heart', 22, 1.6, on ? 'currentColor' : 'none') + '</button>' +
     '<button class="ask cartbtn' + (inC ? ' in' : '') + '" data-act="cart" data-id="' + esc(it.id) + '" aria-pressed="' + inC + '">' + (inC ? ico('check', 16, 1.8) + ' ' + t('inCart') : ico('bag', 16, 1.5) + ' ' + t(isOut(it) ? 'orderItBtn' : 'addCart')) + '</button></article>';

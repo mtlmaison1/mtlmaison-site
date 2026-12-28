@@ -638,3 +638,8 @@ main.enter{animation:pageIn .5s ease backwards}
 .chip-tag{display:inline-flex;align-items:center;padding-top:6px;padding-bottom:6px}
 @media (max-width:640px){.ptag-h{right:52px}.ptag-sw{transform:scale(1.05) rotate(-3deg)}.card:hover .ptag-sw{animation:none}}
 @media (prefers-reduced-motion:reduce){.card:hover .ptag-sw{animation:none}}
+
+/* small price tag right after the piece name on cards */
+.card .pname{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.ptag-in{display:inline-flex;zoom:.82;flex:none}
+.ptag-in .ptag-s{font-size:17px;letter-spacing:.08em}
