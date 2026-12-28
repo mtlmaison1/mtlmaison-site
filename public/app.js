@@ -4,7 +4,7 @@
 'use strict';
 var CONFIG = window.MM_CONFIG || {};
 var ITEMS = window.MM_ITEMS || [];
-var ICONS = {"filter": "<path d=\"M4 6.5 H20 M7 12 H17 M10 17.5 H14\"/>", "star": "<path d=\"M12 3.6 L14.4 8.9 L20.2 9.5 L15.8 13.4 L17.1 19.2 L12 16.3 L6.9 19.2 L8.2 13.4 L3.8 9.5 L9.6 8.9 Z\"/>", "tag": "<path d=\"M3.6 12.4 L11.6 4.4 H19.6 V12.4 L11.6 20.4 Z\"/><circle cx=\"15.8\" cy=\"8.2\" r=\"1.4\"/>", "tops": "<path d=\"M8 4 L3.5 6.5 L5 10.5 L7 9.6 V20 H17 V9.6 L19 10.5 L20.5 6.5 L16 4 C15.4 5.7 13.9 6.8 12 6.8 C10.1 6.8 8.6 5.7 8 4 Z\"/>", "bottoms": "<path d=\"M7 3 H17 L18 21 H13.6 L12 10.5 L10.4 21 H6 Z\"/><path d=\"M7.1 6 H16.9\"/>", "jackets": "<path d=\"M8.5 4.5 C8.5 2.4 15.5 2.4 15.5 4.5\"/><path d=\"M8.5 4.5 L4.6 7 L3.4 13.4 L5.6 13.9 L6 21 H18 L18.4 13.9 L20.6 13.4 L19.4 7 L15.5 4.5\"/><path d=\"M8.5 4.5 Q12 7.6 15.5 4.5\"/><path d=\"M12 6.4 V21\"/><path d=\"M5.9 10 H18.1\"/><path d=\"M5.9 14 H18.1\"/><path d=\"M6 17.6 H18\"/>", "purses": "<path d=\"M4 10 H20 L19 20.5 H5 Z\"/><path d=\"M4 10 L6.2 14 H17.8 L20 10\"/><rect x=\"10.8\" y=\"13\" width=\"2.4\" height=\"2.4\" rx=\"0.4\"/><path d=\"M8.5 10 V8.2 C8.5 4.4 15.5 4.4 15.5 8.2 V10\"/><path d=\"M6.5 20.5 V21.5\"/><path d=\"M17.5 20.5 V21.5\"/>", "shoes": "<path d=\"M3.8 7.5 L4.6 12 C7.5 13 9.5 16 12 17.8 C14 19 16 19 21.5 19 C21.5 17.4 20.5 16.6 19 16.3 C15.5 15.6 13 14.8 11 13.4 C8.5 11.6 6 9.5 3.8 7.5 Z\"/><path d=\"M4.6 12 L5.2 20.5\"/><path d=\"M4.4 20.5 H6\"/>", "accessories": "<g transform=\"translate(0.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/></g><g transform=\"translate(12.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/></g><g transform=\"translate(0.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/></g><g transform=\"translate(12.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/></g>", "watches": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/>", "belts": "<rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/>", "jewelry": "<path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/>", "wallets": "<path d=\"M3.5 7.5 H18.5 A2 2 0 0 1 20.5 9.5 V18 A2 2 0 0 1 18.5 20 H5.5 A2 2 0 0 1 3.5 18 Z\"/><path d=\"M3.5 7.5 L15 4 V7.5\"/><path d=\"M20.5 12 H16.5 A1.75 1.75 0 0 0 16.5 15.5 H20.5\"/>", "sunglasses": "<path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/>", "new": "<path d=\"M9 3 H15 L19 7 V21 H5 V7 Z\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/>", "bag": "<path d=\"M5 8 H19 L20 21 H4 Z\"/><path d=\"M9 8 V6.5 A3 3 0 0 1 15 6.5 V8\"/>", "truck": "<path d=\"M2.5 6.5 H14 V16.5 H2.5 Z\"/><path d=\"M14 10 H18.5 L21.5 13 V16.5 H14\"/><circle cx=\"7\" cy=\"17.8\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"17.8\" r=\"1.8\"/>", "trash": "<path d=\"M5 7 H19\"/><path d=\"M9 7 V4.5 H15 V7\"/><path d=\"M6.5 7 L7.5 20 H16.5 L17.5 7\"/><path d=\"M10 11 V16\"/><path d=\"M14 11 V16\"/>", "heart": "<path d=\"M12 20 C12 20 4.5 15.4 4.5 9.6 A4 4 0 0 1 12 7.4 A4 4 0 0 1 19.5 9.6 C19.5 15.4 12 20 12 20 Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16 L20.5 20.5\"/>", "menu": "<path d=\"M4 7 H20\"/><path d=\"M4 12 H20\"/><path d=\"M4 17 H20\"/>", "close": "<path d=\"M6 6 L18 18\"/><path d=\"M18 6 L6 18\"/>", "back": "<path d=\"M15 5 L8 12 L15 19\"/>", "chevron": "<path d=\"M6 9 L12 15 L18 9\"/>", "message": "<path d=\"M4 5 H20 V16 H9 L5 19.5 V16 H4 Z\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5 H13\"/>", "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M3.5 6.5 L12 13 L20.5 6.5\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"/><path d=\"M3.5 10 H20.5\"/><path d=\"M8 3 V7\"/><path d=\"M16 3 V7\"/>", "check": "<path d=\"M5 12.5 L10 17.5 L19 7\"/>", "pin": "<path d=\"M12 21 C12 21 5.5 14.8 5.5 9.8 A6.5 6.5 0 0 1 18.5 9.8 C18.5 14.8 12 21 12 21 Z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5 V12 L15 14\"/>"};
+var ICONS = {"user": "<circle cx=\"12\" cy=\"8.4\" r=\"3.8\"/><path d=\"M4.6 20 C5.6 15.9 8.4 14 12 14 C15.6 14 18.4 15.9 19.4 20\"/>", "filter": "<path d=\"M4 6.5 H20 M7 12 H17 M10 17.5 H14\"/>", "star": "<path d=\"M12 3.6 L14.4 8.9 L20.2 9.5 L15.8 13.4 L17.1 19.2 L12 16.3 L6.9 19.2 L8.2 13.4 L3.8 9.5 L9.6 8.9 Z\"/>", "tag": "<path d=\"M3.6 12.4 L11.6 4.4 H19.6 V12.4 L11.6 20.4 Z\"/><circle cx=\"15.8\" cy=\"8.2\" r=\"1.4\"/>", "tops": "<path d=\"M8 4 L3.5 6.5 L5 10.5 L7 9.6 V20 H17 V9.6 L19 10.5 L20.5 6.5 L16 4 C15.4 5.7 13.9 6.8 12 6.8 C10.1 6.8 8.6 5.7 8 4 Z\"/>", "bottoms": "<path d=\"M7 3 H17 L18 21 H13.6 L12 10.5 L10.4 21 H6 Z\"/><path d=\"M7.1 6 H16.9\"/>", "jackets": "<path d=\"M8.5 4.5 C8.5 2.4 15.5 2.4 15.5 4.5\"/><path d=\"M8.5 4.5 L4.6 7 L3.4 13.4 L5.6 13.9 L6 21 H18 L18.4 13.9 L20.6 13.4 L19.4 7 L15.5 4.5\"/><path d=\"M8.5 4.5 Q12 7.6 15.5 4.5\"/><path d=\"M12 6.4 V21\"/><path d=\"M5.9 10 H18.1\"/><path d=\"M5.9 14 H18.1\"/><path d=\"M6 17.6 H18\"/>", "purses": "<path d=\"M4 10 H20 L19 20.5 H5 Z\"/><path d=\"M4 10 L6.2 14 H17.8 L20 10\"/><rect x=\"10.8\" y=\"13\" width=\"2.4\" height=\"2.4\" rx=\"0.4\"/><path d=\"M8.5 10 V8.2 C8.5 4.4 15.5 4.4 15.5 8.2 V10\"/><path d=\"M6.5 20.5 V21.5\"/><path d=\"M17.5 20.5 V21.5\"/>", "shoes": "<path d=\"M3.8 7.5 L4.6 12 C7.5 13 9.5 16 12 17.8 C14 19 16 19 21.5 19 C21.5 17.4 20.5 16.6 19 16.3 C15.5 15.6 13 14.8 11 13.4 C8.5 11.6 6 9.5 3.8 7.5 Z\"/><path d=\"M4.6 12 L5.2 20.5\"/><path d=\"M4.4 20.5 H6\"/>", "accessories": "<g transform=\"translate(0.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/></g><g transform=\"translate(12.5 0.5) scale(0.46)\" stroke-width=\"__W2__\"><rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/></g><g transform=\"translate(0.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/></g><g transform=\"translate(12.5 12.5) scale(0.46)\" stroke-width=\"__W2__\"><path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/></g>", "watches": "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M9 7.6 L10 3 H14 L15 7.6\"/><path d=\"M9 16.4 L10 21 H14 L15 16.4\"/><path d=\"M12 10 V12 L13.5 13.2\"/>", "belts": "<rect x=\"2\" y=\"9.5\" width=\"20\" height=\"5\" rx=\"1\"/><rect x=\"8.5\" y=\"8\" width=\"6\" height=\"8\" rx=\"1\"/><path d=\"M11.5 12 H17\"/>", "jewelry": "<path d=\"M6.5 4 H17.5 L21 9 L12 20.5 L3 9 Z\"/><path d=\"M3 9 H21\"/><path d=\"M9.5 4 L12 9 L14.5 4\"/><path d=\"M12 9 V20.5\"/>", "wallets": "<path d=\"M3.5 7.5 H18.5 A2 2 0 0 1 20.5 9.5 V18 A2 2 0 0 1 18.5 20 H5.5 A2 2 0 0 1 3.5 18 Z\"/><path d=\"M3.5 7.5 L15 4 V7.5\"/><path d=\"M20.5 12 H16.5 A1.75 1.75 0 0 0 16.5 15.5 H20.5\"/>", "sunglasses": "<path d=\"M2.5 10 H10 V12.5 A3.5 3.5 0 0 1 6.5 16 H6 A3.5 3.5 0 0 1 2.5 12.5 Z\"/><path d=\"M14 10 H21.5 V12.5 A3.5 3.5 0 0 1 18 16 H17.5 A3.5 3.5 0 0 1 14 12.5 Z\"/><path d=\"M10 11 Q12 9.8 14 11\"/><path d=\"M2.5 10 L1.5 7.5\"/><path d=\"M21.5 10 L22.5 7.5\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/>", "new": "<path d=\"M9 3 H15 L19 7 V21 H5 V7 Z\"/><circle cx=\"12\" cy=\"7.5\" r=\"1.3\"/>", "bag": "<path d=\"M5 8 H19 L20 21 H4 Z\"/><path d=\"M9 8 V6.5 A3 3 0 0 1 15 6.5 V8\"/>", "truck": "<path d=\"M2.5 6.5 H14 V16.5 H2.5 Z\"/><path d=\"M14 10 H18.5 L21.5 13 V16.5 H14\"/><circle cx=\"7\" cy=\"17.8\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"17.8\" r=\"1.8\"/>", "trash": "<path d=\"M5 7 H19\"/><path d=\"M9 7 V4.5 H15 V7\"/><path d=\"M6.5 7 L7.5 20 H16.5 L17.5 7\"/><path d=\"M10 11 V16\"/><path d=\"M14 11 V16\"/>", "heart": "<path d=\"M12 20 C12 20 4.5 15.4 4.5 9.6 A4 4 0 0 1 12 7.4 A4 4 0 0 1 19.5 9.6 C19.5 15.4 12 20 12 20 Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16 L20.5 20.5\"/>", "menu": "<path d=\"M4 7 H20\"/><path d=\"M4 12 H20\"/><path d=\"M4 17 H20\"/>", "close": "<path d=\"M6 6 L18 18\"/><path d=\"M18 6 L6 18\"/>", "back": "<path d=\"M15 5 L8 12 L15 19\"/>", "chevron": "<path d=\"M6 9 L12 15 L18 9\"/>", "message": "<path d=\"M4 5 H20 V16 H9 L5 19.5 V16 H4 Z\"/>", "phone": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5 H13\"/>", "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M3.5 6.5 L12 13 L20.5 6.5\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"/><path d=\"M3.5 10 H20.5\"/><path d=\"M8 3 V7\"/><path d=\"M16 3 V7\"/>", "check": "<path d=\"M5 12.5 L10 17.5 L19 7\"/>", "pin": "<path d=\"M12 21 C12 21 5.5 14.8 5.5 9.8 A6.5 6.5 0 0 1 18.5 9.8 C18.5 14.8 12 21 12 21 Z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5 V12 L15 14\"/>"};
 
 var CATS = ['tops', 'bottoms', 'jackets', 'purses', 'shoes', 'accessories'];
 var SUBS = ['watches', 'belts', 'jewelry', 'wallets', 'sunglasses'];
@@ -329,6 +329,10 @@ function route() {
   if (h[0] === 'c') return { n: 'cat', cat: h[1] || 'all', sub: h[2] || '' };
   if (h[0] === 'p') return { n: 'item', id: h[1] };
   if (h[0] === 'reply') return { n: 'reply', ref: h[1] || '' };
+  if (h[0] === 'account') return { n: 'account', sub: h[1] || '', ref: h[2] || '' };
+  if (h[0] === 'admin') return { n: 'admin', sub: h[1] || '', ref: h[2] || '' };
+  if (h[0] === 'create') return { n: 'create', claim: h[1] || '' };
+  if (h[0] === 'reset') return { n: 'reset', token: h[1] || '' };
   if (['favourites', 'search', 'book', 'privacy', 'cart', 'how'].indexOf(h[0]) > -1) return { n: h[0] };
   return { n: '404' };
 }
@@ -393,8 +397,8 @@ function header(r) {
     mega = '<div class="mega" id="mega">' + SUBS.map(function (s, k) { return '<a class="fx" style="--i:' + k + '" href="#/c/accessories/' + s + '"><span style="color:var(--caramel)">' + ico(s, 40, 1.2) + '</span>' + t(s) + '</a>'; }).join('') + '</div>';
   }
   return '<div class="topbar">' + t('topbar') + '</div><header class="site">' +
-    '<div class="hdr"><div class="hdr-side">' + langBtn() + '</div>' + logo() + '<div class="hdr-side end"><a class="icon-btn" href="#/search" aria-label="' + t('search') + '">' + ico('search', 24) + '</a>' + favBtn() + cartBtn() + '</div></div>' +
-    '<div class="hdr-m"><button class="icon-btn burger" data-act="menu" aria-label="' + t('menu') + '"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>' + logo() + '<span style="display:flex">' + '<a class="icon-btn" href="#/search" aria-label="' + t('search') + '">' + ico('search', 24) + '</a>' + favBtn() + cartBtn() + '</span></div>' +
+    '<div class="hdr"><div class="hdr-side">' + langBtn() + '</div>' + logo() + '<div class="hdr-side end"><a class="icon-btn" href="#/search" aria-label="' + t('search') + '">' + ico('search', 24) + '</a><a class="icon-btn" href="#/account" aria-label="' + pt('space') + '">' + ico('user', 24) + '</a>' + favBtn() + cartBtn() + '</div></div>' +
+    '<div class="hdr-m"><button class="icon-btn burger" data-act="menu" aria-label="' + t('menu') + '"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button>' + logo() + '<span style="display:flex">' + '<a class="icon-btn" href="#/search" aria-label="' + t('search') + '">' + ico('search', 24) + '</a><a class="icon-btn" href="#/account" aria-label="' + pt('space') + '">' + ico('user', 24) + '</a>' + favBtn() + cartBtn() + '</span></div>' +
     '<nav class="catnav" aria-label="' + t('shop') + '">' + nav + '</nav>' + mega + '</header>';
 }
 function mobileMenu(still) {
@@ -532,6 +536,294 @@ document.addEventListener('click', function (ev) {
   st.querySelector('.arm-panel').innerHTML = armPanel(kind, cat);
 });
 document.addEventListener('keydown', function (ev) { if (ev.key !== 'Escape') return; var st = document.querySelector('.arm-stage[data-open]'); if (st) armClose(st); });
+
+/* ---------- client portal + owner admin ---------- */
+var PT = {
+  en: { space: 'My space', spaceE: 'Your space', hello: 'Bonjour', signinT: 'Sign in to your space', signinP: 'Follow your requests, see your prices and talk with us in one place.', email: 'Email', password: 'Password',
+    remember: 'Remember me on this device', signin: 'Sign in', forgot: 'Forgot password?', newHere: 'New here? Your space is created with your first request.', haveRef: 'Already sent a request? Create your space',
+    errWrong: 'That email and password don’t match.', errLocked: 'Too many tries. Wait 15 minutes, then try again.', errOffline: 'We could not reach the server. Check your connection and try again.', errGeneric: 'Something went wrong. Please try again.',
+    forgotT: 'Choose a new password', forgotP: 'Enter the email of your space. We send you a link to choose a new password.', sendLink: 'Send me the link', forgotDone: 'If this email has a space, a link is on its way. It works for 2 hours. If nothing arrives, we send it to you ourselves within a day.',
+    createT: 'Create your space', createP: 'Use the reference and email from your request. You’ll then follow it here.', ref: 'Request reference', pw2: 'Type the password again', pwRule: 'At least 8 characters. Longer is safer.',
+    errMatch: 'The two passwords don’t match.', errPw: 'Your password needs at least 8 characters.', errNomatch: 'We can’t find a request with this reference and email.', errExists: 'This email already has a space. Sign in instead.', errExpired: 'This link has expired. Sign in, or ask us for a new one.',
+    createBtn: 'Create my space', claimT: 'Follow this request in your space', claimP: 'Choose a password and you’ll see your price, messages and visits in one place.', inSpace: 'See it in your space',
+    resetT: 'Choose a new password', resetBtn: 'Save my new password', resetNote: 'We sign you out everywhere else.',
+    home: 'Home', requests: 'My requests', messages: 'Messages', visits: 'Visits', favs: 'Favourites', me: 'My info', signout: 'Sign out',
+    priceReady: 'Your price is ready', seePrice: 'See my price', nextVisit: 'Next visit', seeAll: 'See all', browse: 'Browse the collection', newSize: 'New in at MtlMaison',
+    noReq: 'No requests yet', noReqP: 'Add pieces to your cart and send a request. It will show up here.', noMsg: 'No messages yet', noMsgP: 'Write to us about a piece, a size or a visit.',
+    noVisit: 'No visit booked', noVisitP: 'When we set a visit with you, it shows here.', bookVisit: 'Book a visit', reschedule: 'Ask to move it', cancelV: 'Cancel it',
+    reqT: 'Request', pieces: 'pieces', piece: 'piece', total: 'Total', priceSoon: 'Price coming soon', whereAt: 'Where it’s at', imIn: 'I’m in', wantChanges: 'I want changes', msgUs: 'Message MtlMaison',
+    changesPh: 'Tell us what you would like to change', sendChanges: 'Send my changes', cancel: 'Cancel', pickupNote: 'Pickup in Montréal · We share the address once you confirm.', deliveryNote: 'Delivery to',
+    writeMsg: 'Write a message', send: 'Send', aboutReq: 'About request', you: 'You',
+    meT: 'My info', name: 'Name', phone: 'Phone', language: 'Language', sizes: 'My sizes', sizesPh: 'e.g. Tops M · Pants 30 · Shoes 9', news: 'Email me when new pieces arrive', save: 'Save', saved: 'Saved',
+    pwT: 'Change password', curPw: 'Current password', newPw: 'New password', delT: 'Delete my space', delP: 'This deletes your account and messages. Your past requests stay with us without your details.', delConfirm: 'I understand, delete my space', delBtn: 'Delete my space',
+    loading: 'Loading…', st_new: 'Request sent', st_searching: 'We’re looking', st_price_sent: 'Price ready', st_changes: 'Changes asked', st_accepted: 'You’re in', st_preparing: 'Being prepared',
+    st_ready_p: 'Ready for pickup', st_ready_d: 'On its way', st_done_p: 'Picked up', st_done_d: 'Delivered', st_closed: 'Closed', waiting: 'Waiting for you',
+    admin: 'Admin', aRequests: 'Requests', aMessages: 'Messages', aClients: 'Clients', all: 'All', aSignT: 'Owner sign in', aSetupT: 'First time here?', aSetupP: 'We email a 6-digit code to the boutique inbox. Use it once to create your owner password.',
+    aCode: 'Email me a code', aCodeSent: 'Code sent to the boutique inbox. It works for 15 minutes.', code: 'Code', aSetupBtn: 'Create owner access', errCode: 'That code is wrong or expired.',
+    client: 'Client', how: 'How', status: 'Status', updated: 'Updated', pickup: 'Pickup', delivery: 'Delivery', sendPrice: 'Send the price', noteClient: 'Note to the client', changeStatus: 'Change status',
+    setVisit: 'Set a visit', visitWhen: 'Date and time', clear: 'Clear', resetLink: 'Make a password link', resetLinkP: 'Send this link to the client. It works for 2 days.', joined: 'Joined', noClient: 'This request has no client space yet.',
+    special: 'Special order', reqs: 'requests', note: 'Client note', unread: 'new', backList: 'Back to the list', pricesFor: 'Prices', notFound: 'Not found' },
+  fr: { space: 'Mon espace', spaceE: 'Votre espace', hello: 'Bonjour', signinT: 'Connexion à votre espace', signinP: 'Suivez vos demandes, voyez vos prix et écrivez-nous au même endroit.', email: 'Courriel', password: 'Mot de passe',
+    remember: 'Rester connecté sur cet appareil', signin: 'Se connecter', forgot: 'Mot de passe oublié?', newHere: 'Nouveau? Votre espace est créé avec votre première demande.', haveRef: 'Déjà envoyé une demande? Créez votre espace',
+    errWrong: 'Ce courriel et ce mot de passe ne correspondent pas.', errLocked: 'Trop d’essais. Attendez 15 minutes, puis réessayez.', errOffline: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.', errGeneric: 'Un problème est survenu. Réessayez.',
+    forgotT: 'Choisir un nouveau mot de passe', forgotP: 'Entrez le courriel de votre espace. Nous vous envoyons un lien pour choisir un nouveau mot de passe.', sendLink: 'Envoyez-moi le lien', forgotDone: 'Si ce courriel a un espace, un lien est en route. Il fonctionne 2 heures. Si rien n’arrive, nous vous l’envoyons nous-mêmes d’ici un jour.',
+    createT: 'Créer votre espace', createP: 'Utilisez la référence et le courriel de votre demande. Vous la suivrez ensuite ici.', ref: 'Référence de la demande', pw2: 'Retapez le mot de passe', pwRule: 'Au moins 8 caractères. Plus long, c’est plus sûr.',
+    errMatch: 'Les deux mots de passe ne correspondent pas.', errPw: 'Votre mot de passe doit avoir au moins 8 caractères.', errNomatch: 'Aucune demande avec cette référence et ce courriel.', errExists: 'Ce courriel a déjà un espace. Connectez-vous.', errExpired: 'Ce lien a expiré. Connectez-vous ou demandez-nous un nouveau lien.',
+    createBtn: 'Créer mon espace', claimT: 'Suivez cette demande dans votre espace', claimP: 'Choisissez un mot de passe : vous verrez votre prix, vos messages et vos visites au même endroit.', inSpace: 'La voir dans votre espace',
+    resetT: 'Choisir un nouveau mot de passe', resetBtn: 'Enregistrer mon mot de passe', resetNote: 'Nous vous déconnectons partout ailleurs.',
+    home: 'Accueil', requests: 'Mes demandes', messages: 'Messages', visits: 'Visites', favs: 'Favoris', me: 'Mes infos', signout: 'Se déconnecter',
+    priceReady: 'Votre prix est prêt', seePrice: 'Voir mon prix', nextVisit: 'Prochaine visite', seeAll: 'Tout voir', browse: 'Voir la collection', newSize: 'Nouveautés chez MtlMaison',
+    noReq: 'Aucune demande', noReqP: 'Ajoutez des pièces au panier et envoyez une demande. Elle apparaîtra ici.', noMsg: 'Aucun message', noMsgP: 'Écrivez-nous au sujet d’une pièce, d’une taille ou d’une visite.',
+    noVisit: 'Aucune visite', noVisitP: 'Quand nous fixons une visite avec vous, elle apparaît ici.', bookVisit: 'Réserver une visite', reschedule: 'Demander à la déplacer', cancelV: 'L’annuler',
+    reqT: 'Demande', pieces: 'pièces', piece: 'pièce', total: 'Total', priceSoon: 'Prix bientôt', whereAt: 'Où en est-elle', imIn: 'J’embarque', wantChanges: 'Je veux des changements', msgUs: 'Écrire à MtlMaison',
+    changesPh: 'Dites-nous ce que vous aimeriez changer', sendChanges: 'Envoyer mes changements', cancel: 'Annuler', pickupNote: 'Ramassage à Montréal · Nous donnons l’adresse quand vous confirmez.', deliveryNote: 'Livraison à',
+    writeMsg: 'Écrire un message', send: 'Envoyer', aboutReq: 'Au sujet de la demande', you: 'Vous',
+    meT: 'Mes infos', name: 'Nom', phone: 'Téléphone', language: 'Langue', sizes: 'Mes tailles', sizesPh: 'ex. Hauts M · Pantalons 30 · Chaussures 9', news: 'M’écrire quand de nouvelles pièces arrivent', save: 'Enregistrer', saved: 'Enregistré',
+    pwT: 'Changer le mot de passe', curPw: 'Mot de passe actuel', newPw: 'Nouveau mot de passe', delT: 'Supprimer mon espace', delP: 'Ceci supprime votre compte et vos messages. Vos anciennes demandes restent chez nous sans vos coordonnées.', delConfirm: 'Je comprends, supprimer mon espace', delBtn: 'Supprimer mon espace',
+    loading: 'Chargement…', st_new: 'Demande envoyée', st_searching: 'On cherche', st_price_sent: 'Prix prêt', st_changes: 'Changements demandés', st_accepted: 'Vous embarquez', st_preparing: 'En préparation',
+    st_ready_p: 'Prête à ramasser', st_ready_d: 'En route', st_done_p: 'Ramassée', st_done_d: 'Livrée', st_closed: 'Fermée', waiting: 'En attente de vous',
+    admin: 'Admin', aRequests: 'Demandes', aMessages: 'Messages', aClients: 'Clients', all: 'Toutes', aSignT: 'Connexion propriétaire', aSetupT: 'Première fois?', aSetupP: 'Nous envoyons un code à 6 chiffres à la boîte courriel de la boutique. Utilisez-le une fois pour créer votre mot de passe.',
+    aCode: 'M’envoyer un code', aCodeSent: 'Code envoyé à la boîte de la boutique. Il fonctionne 15 minutes.', code: 'Code', aSetupBtn: 'Créer l’accès propriétaire', errCode: 'Ce code est faux ou expiré.',
+    client: 'Client', how: 'Mode', status: 'Statut', updated: 'Mis à jour', pickup: 'Ramassage', delivery: 'Livraison', sendPrice: 'Envoyer le prix', noteClient: 'Note au client', changeStatus: 'Changer le statut',
+    setVisit: 'Fixer une visite', visitWhen: 'Date et heure', clear: 'Effacer', resetLink: 'Créer un lien de mot de passe', resetLinkP: 'Envoyez ce lien au client. Il fonctionne 2 jours.', joined: 'Inscrit', noClient: 'Cette demande n’a pas encore d’espace client.',
+    special: 'Commande spéciale', reqs: 'demandes', note: 'Note du client', unread: 'nouveau', backList: 'Retour à la liste', pricesFor: 'Prix', notFound: 'Introuvable' }
+};
+function pt(k) { var d = PT[lang] || PT.en; return d[k] != null ? d[k] : (PT.en[k] != null ? PT.en[k] : k); }
+var A = { me: null, loaded: false, loading: false, ad: null, adLoaded: false, adLoading: false, err: '', ok: '', busy: false, codeSent: false, link: '', change: '' };
+function papi(path, body) {
+  var o = { credentials: 'same-origin' };
+  if (body) { o.method = 'POST'; o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); }
+  return fetch(path, o).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { ok: false, error: 'http', status: r.status }; }); }, function () { return { ok: false, error: 'offline' }; });
+}
+function loadMe(force) { if (A.loading || (A.loaded && !force)) return; A.loading = true; papi('/api/me').then(function (j) { A.loading = false; A.loaded = true; A.me = j.ok ? j : null; render(true); }); }
+function loadAdmin(force) { if (A.adLoading || (A.adLoaded && !force)) return; A.adLoading = true; papi('/api/admin/data').then(function (j) { A.adLoading = false; A.adLoaded = true; A.ad = j.ok ? j : null; render(true); }); }
+function pErr(code) { return pt({ wrong: 'errWrong', locked: 'errLocked', offline: 'errOffline', nomatch: 'errNomatch', exists: 'errExists', expired: 'errExpired', password: 'errPw', code: 'errCode' }[code] || 'errGeneric'); }
+function pDate(ts, withTime) { if (!ts) return ''; var d = new Date(ts), loc = lang === 'fr' ? 'fr-CA' : 'en-CA'; return d.toLocaleDateString(loc, { month: 'short', day: 'numeric' }) + (withTime ? ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }) : ''); }
+function pVisit(v) { if (!v) return ''; var d = new Date(v); if (isNaN(d)) return esc(v); var loc = lang === 'fr' ? 'fr-CA' : 'en-CA'; return d.toLocaleDateString(loc, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }); }
+function stLabel(r, s) { s = s || r.status; if (s === 'ready' || s === 'done') return pt('st_' + s + (r.method === 'delivery' ? '_d' : '_p')); return pt('st_' + s); }
+function stChip(r) { return '<span class="pchip st-' + r.status + '">' + stLabel(r) + '</span>'; }
+function pieceArt(id, sz) { var it = byId(id); return riso(it ? (it.cat === 'accessories' ? it.sub : it.cat + (it.gender === 'men' ? '_m' : '_w')) : 'purses_w', sz || 44); }
+function pMsgBox() { return (A.err ? '<p class="perr" role="alert">' + esc(A.err) + '</p>' : '') + (A.ok ? '<p class="pok" role="status">' + esc(A.ok) + '</p>' : ''); }
+function pField(name, label, type, val, extra) { return '<label class="field">' + label + '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val || '') + '"' + (extra || '') + '></label>'; }
+function pLoading() { return '<main id="main" tabindex="-1" class="wrap page portal"><p class="muted" style="padding:80px 0;text-align:center">' + pt('loading') + '</p></main>'; }
+function pUnread(d) { return (d && d.messages || []).filter(function (m) { return m.sender === 'boutique' && !m.seen; }).length; }
+
+/* ----- signed-out screens ----- */
+function pAuthCard(title, sub, body) {
+  return '<main id="main" tabindex="-1" class="wrap page portal"><div class="pauth"><span class="pauth-ico" aria-hidden="true">' + riso('purses_w', 64) + '</span><p class="eyebrow">' + t('armMirror1') + ' · Montréal</p><h1>' + title + '</h1>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + pMsgBox() + body + '</div></main>';
+}
+function pSignIn(adminMode) {
+  var form = '<form class="pform" data-pf="login" novalidate>' + pField('email', pt('email'), 'email', '', ' autocomplete="email" required') + pField('password', pt('password'), 'password', '', ' autocomplete="current-password" required') +
+    '<a class="plink" href="#/account/forgot">' + pt('forgot') + '</a><label class="pcheck"><input type="checkbox" name="remember" checked> ' + pt('remember') + '</label>' +
+    '<button class="btn" type="submit"' + (A.busy ? ' disabled' : '') + '>' + pt('signin') + '</button></form>';
+  if (adminMode) {
+    var setup = '<div class="psetup"><h2>' + pt('aSetupT') + '</h2><p class="muted">' + pt('aSetupP') + '</p>' + (A.codeSent ? '<p class="pok">' + pt('aCodeSent') + '</p><form class="pform" data-pf="admin-setup" novalidate>' + pField('code', pt('code'), 'text', '', ' inputmode="numeric" autocomplete="one-time-code"') + pField('email', pt('email'), 'email', 'mtlmaison1@gmail.com') + pField('password', pt('password'), 'password', '', ' autocomplete="new-password"') + '<p class="muted small">' + pt('pwRule') + '</p><button class="btn" type="submit">' + pt('aSetupBtn') + '</button></form>' : '<button type="button" class="btn-o" data-pa="admin-code">' + pt('aCode') + '</button>') + '</div>';
+    return pAuthCard(pt('aSignT'), '', form + setup);
+  }
+  return pAuthCard(pt('signinT'), pt('signinP'), form + '<p class="pnote">' + pt('newHere') + '</p><a class="btn-link" href="#/account/create">' + pt('haveRef') + '</a>');
+}
+function pForgot() { return pAuthCard(pt('forgotT'), pt('forgotP'), A.ok ? '<a class="btn-o" href="#/account">' + pt('signin') + '</a>' : '<form class="pform" data-pf="forgot" novalidate>' + pField('email', pt('email'), 'email', '', ' autocomplete="email"') + '<button class="btn" type="submit">' + pt('sendLink') + '</button></form><a class="btn-link" href="#/account">' + pt('signin') + '</a>'); }
+function pPwFields() { return pField('password', pt('password'), 'password', '', ' autocomplete="new-password"') + pField('password2', pt('pw2'), 'password', '', ' autocomplete="new-password"') + '<p class="muted small">' + pt('pwRule') + '</p>'; }
+function pCreate(claim) {
+  if (claim) return pAuthCard(pt('createT'), pt('claimP'), '<form class="pform" data-pf="create" novalidate><input type="hidden" name="claim" value="' + esc(claim) + '">' + pPwFields() + '<button class="btn" type="submit">' + pt('createBtn') + '</button></form>');
+  return pAuthCard(pt('createT'), pt('createP'), '<form class="pform" data-pf="create" novalidate>' + pField('ref', pt('ref'), 'text', '', ' placeholder="MM-XXXXX" autocapitalize="characters"') + pField('email', pt('email'), 'email', '', ' autocomplete="email"') + pPwFields() + '<button class="btn" type="submit">' + pt('createBtn') + '</button></form><a class="btn-link" href="#/account">' + pt('signin') + '</a>');
+}
+function pReset(tok) { return pAuthCard(pt('resetT'), pt('resetNote'), '<form class="pform" data-pf="reset" novalidate><input type="hidden" name="token" value="' + esc(tok) + '">' + pPwFields() + '<button class="btn" type="submit">' + pt('resetBtn') + '</button></form>'); }
+function pClaimCard(sent) {
+  if (sent.hasAccount) return '<div class="pclaim"><span aria-hidden="true">' + riso('purses_w', 54) + '</span><div><h2>' + pt('claimT') + '</h2><a class="btn" href="#/account/r/' + esc(sent.ref) + '">' + pt('inSpace') + '</a></div></div>';
+  if (!sent.claim) return '';
+  return '<div class="pclaim"><span aria-hidden="true">' + riso('purses_w', 54) + '</span><div><h2>' + pt('claimT') + '</h2><p class="muted">' + pt('claimP') + '</p>' + pMsgBox() + '<form class="pform" data-pf="create" novalidate><input type="hidden" name="claim" value="' + esc(sent.claim) + '"><input type="hidden" name="goto" value="#/account/r/' + esc(sent.ref) + '">' + pPwFields() + '<button class="btn" type="submit">' + pt('createBtn') + '</button></form></div></div>';
+}
+
+/* ----- client space ----- */
+function pShell(active, body) {
+  var d = A.me, u = d.user, ready = d.requests.filter(function (r) { return r.status === 'price_sent'; }).length, unread = pUnread(d);
+  var nav = [['', 'home', 'home'], ['requests', 'requests', 'bag'], ['messages', 'messages', 'message'], ['visits', 'visits', 'calendar'], ['favourites', 'favs', 'heart'], ['me', 'me', 'user']];
+  var side = nav.map(function (n) { var b = n[0] === 'requests' ? ready : n[0] === 'messages' ? unread : 0; return '<a href="#/account' + (n[0] ? '/' + n[0] : '') + '"' + (active === n[0] ? ' aria-current="page"' : '') + '>' + ico(n[2], 20, 1.5) + '<span>' + pt(n[1]) + '</span>' + (b ? '<b>' + b + '</b>' : '') + '</a>'; }).join('');
+  var tabs = nav.slice(1).map(function (n) { var b = n[0] === 'requests' ? ready : n[0] === 'messages' ? unread : 0; return '<a href="#/account/' + n[0] + '"' + (active === n[0] ? ' aria-current="page"' : '') + '>' + ico(n[2], 22, 1.5) + '<span>' + pt(n[1]) + '</span>' + (b ? '<b>' + b + '</b>' : '') + '</a>'; }).join('');
+  return '<main id="main" tabindex="-1" class="wrap page portal"><div class="pgrid"><aside class="pside"><p class="eyebrow">' + pt('spaceE') + '</p><p class="pside-name serif">' + esc(u.name || u.email) + '</p><nav aria-label="' + pt('space') + '">' + side + '<button type="button" data-pa="logout">' + ico('back', 20, 1.5) + '<span>' + pt('signout') + '</span></button></nav></aside>' +
+    '<section class="pmain">' + body + '</section></div><nav class="ptabs" aria-label="' + pt('space') + '">' + tabs + '</nav></main>';
+}
+function pReqCard(r) {
+  var labels = r.items.map(function (i) { return esc(i.label || i.id); }).join(', ');
+  return '<a class="preq" href="#/account/r/' + esc(r.ref) + '"><span class="preq-art" aria-hidden="true">' + pieceArt(r.items[0] && r.items[0].id, 40) + '</span><span class="preq-txt"><strong>' + labels + '</strong><small>' + pt('reqT') + ' ' + esc(r.ref) + ' · ' + pDate(r.created) + '</small></span>' + stChip(r) + '</a>';
+}
+function pHome() {
+  var d = A.me, u = d.user, first = (u.name || '').split(' ')[0];
+  var ready = d.requests.filter(function (r) { return r.status === 'price_sent'; })[0];
+  var visit = d.requests.filter(function (r) { return r.visit && new Date(r.visit) > new Date(Date.now() - 3600000); }).sort(function (a, b) { return new Date(a.visit) - new Date(b.visit); })[0];
+  var top = '';
+  if (ready) top += '<a class="paction" href="#/account/r/' + esc(ready.ref) + '"><span class="eyebrow">' + pt('reqT') + ' ' + esc(ready.ref) + '</span><h2>' + pt('priceReady') + '</h2><p>' + ready.items.length + ' ' + pt(ready.items.length === 1 ? 'piece' : 'pieces') + ' · ' + ready.items.map(function (i) { return esc(i.label || i.id); }).join(', ') + '</p><span class="btn">' + pt('seePrice') + '</span></a>';
+  if (visit) { var vd = new Date(visit.visit); top += '<div class="pvisit"><span class="pcal"><small>' + vd.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short' }).toUpperCase() + '</small><strong>' + vd.getDate() + '</strong></span><div><span class="eyebrow">' + pt('nextVisit') + '</span><p class="serif">' + pVisit(visit.visit) + '</p><p class="muted small">Montréal</p></div><a class="btn-link" href="#/account/visits">' + pt('reschedule') + '</a></div>'; }
+  var reqs = d.requests.slice(0, 3).map(pReqCard).join('');
+  var msgs = d.messages.slice(-2).reverse().map(function (m) { return '<a class="pmsg-prev" href="#/account/messages"><strong>' + (m.sender === 'boutique' ? 'MtlMaison' : pt('you')) + '</strong><span>' + esc(m.body).slice(0, 120) + '</span><small>' + pDate(m.created, true) + '</small></a>'; }).join('');
+  var news = ITEMS.filter(function (i) { return i.isNew; }).slice(0, 4);
+  return pShell('', '<p class="eyebrow">' + pt('spaceE') + '</p><h1 class="phead">' + pt('hello') + (first ? ' ' + esc(first) : '') + '</h1>' + (top ? '<div class="ptop">' + top + '</div>' : '') +
+    '<section class="psec"><div class="row-head"><h2 class="title">' + pt('requests') + '</h2>' + (d.requests.length ? '<a class="btn-link" href="#/account/requests">' + pt('seeAll') + '</a>' : '') + '</div>' + (reqs || pEmpty('purses_w', pt('noReq'), pt('noReqP'), '<a class="btn" href="#/c/all">' + pt('browse') + '</a>')) + '</section>' +
+    (msgs ? '<section class="psec"><div class="row-head"><h2 class="title">' + pt('messages') + '</h2><a class="btn-link" href="#/account/messages">' + pt('seeAll') + '</a></div>' + msgs + '</section>' : '') +
+    (news.length ? '<section class="psec"><div class="row-head"><h2 class="title">' + pt('newSize') + '</h2><a class="btn-link" href="#/c/new">' + pt('seeAll') + '</a></div>' + grid(news) + '</section>' : ''));
+}
+function pEmpty(art, title, body, act) { return '<div class="pempty"><span aria-hidden="true">' + riso(art, 72) + '</span><h3 class="serif">' + title + '</h3><p class="muted">' + body + '</p>' + (act || '') + '</div>'; }
+function pRequests() { var d = A.me; return pShell('requests', '<h1 class="phead">' + pt('requests') + '</h1>' + (d.requests.length ? d.requests.map(pReqCard).join('') : pEmpty('purses_w', pt('noReq'), pt('noReqP'), '<a class="btn" href="#/c/all">' + pt('browse') + '</a>'))); }
+function pTimeline(r) {
+  var steps = ['new'].concat(r.history.some(function (h) { return h.s === 'searching'; }) || r.status === 'searching' ? ['searching'] : []).concat(['price_sent', 'accepted', 'preparing', 'ready', 'done']);
+  var reached = {}; r.history.forEach(function (h) { reached[h.s] = h.t; });
+  if (reached.changes && !reached.price_sent) reached.price_sent = reached.changes;
+  var cur = r.status === 'changes' ? 'price_sent' : r.status, ci = steps.indexOf(cur);
+  return '<ol class="ptime">' + steps.map(function (s, i) { var done = i <= ci; return '<li class="' + (done ? 'pt-done' : '') + (i === ci ? ' pt-cur' : '') + '"><span class="dot" aria-hidden="true"></span><span><strong>' + stLabel(r, s) + '</strong>' + (reached[s] ? '<small>' + pDate(reached[s], true) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
+}
+function pReqDetail(ref) {
+  var d = A.me, r = d.requests.filter(function (x) { return x.ref === ref; })[0];
+  if (!r) return pShell('requests', pEmpty('purses_w', pt('notFound'), '', '<a class="btn" href="#/account/requests">' + pt('requests') + '</a>'));
+  var priced = ['price_sent', 'changes', 'accepted', 'preparing', 'ready', 'done'].indexOf(r.status) > -1 && (r.total || r.prices.length);
+  var rows = r.items.map(function (i, k) { var it = byId(i.id); return '<li><span class="pr-art" aria-hidden="true">' + pieceArt(i.id, 48) + '</span><span class="pr-txt"><strong>' + esc(i.label || i.id) + '</strong><small>' + esc(it ? [it.brand, it.size].filter(Boolean).join(' · ') : i.id) + (i.special ? ' · ' + pt('special') : '') + '</small></span><span class="pr-price serif">' + (priced && r.prices[k] ? esc(r.prices[k]) : '') + '</span></li>'; }).join('');
+  var acts = '';
+  if (r.status === 'price_sent') {
+    acts = A.change === ref ? '<form class="pform" data-pf="respond" novalidate><input type="hidden" name="ref" value="' + esc(ref) + '"><input type="hidden" name="choice" value="change"><label class="field">' + pt('wantChanges') + '<textarea name="message" rows="4" placeholder="' + esc(pt('changesPh')) + '"></textarea></label><div class="pbtns"><button class="btn" type="submit">' + pt('sendChanges') + '</button><button type="button" class="btn-link" data-pa="change-off">' + pt('cancel') + '</button></div></form>'
+      : '<div class="pbtns"><button type="button" class="btn" data-pa="im-in" data-ref="' + esc(ref) + '">' + ico('check', 18, 1.8) + pt('imIn') + '</button><button type="button" class="btn-o" data-pa="change-on" data-ref="' + esc(ref) + '">' + pt('wantChanges') + '</button></div>';
+  }
+  return pShell('requests', '<a class="btn-link pback" href="#/account/requests">' + ico('back', 16, 1.6) + pt('requests') + '</a><div class="pdet-head"><div><p class="eyebrow">' + pt('reqT') + ' ' + esc(ref) + ' · ' + pDate(r.created) + '</p><h1 class="phead">' + (r.status === 'price_sent' ? pt('priceReady') : stLabel(r)) + '</h1></div>' + stChip(r) + '</div>' +
+    '<div class="pdet"><div class="pdet-main"><ul class="prows">' + rows + '</ul><div class="ptotal"><span>' + pt('total') + ' · ' + r.items.length + ' ' + pt(r.items.length === 1 ? 'piece' : 'pieces') + '</span><strong class="serif">' + (priced ? esc(r.total) : pt('priceSoon')) + '</strong></div>' +
+    (r.pnote ? '<p class="pnote-box">' + esc(r.pnote) + '</p>' : '') + '<p class="muted small">' + (r.method === 'delivery' ? pt('deliveryNote') + ' ' + esc(r.place) : pt('pickupNote')) + '</p>' + pMsgBox() + acts +
+    '<a class="btn-link" href="#/account/messages/' + esc(ref) + '">' + ico('message', 18, 1.5) + pt('msgUs') + '</a></div><aside class="pdet-side"><h2 class="title">' + pt('whereAt') + '</h2>' + pTimeline(r) + (r.visit ? '<p class="pvis-mini">' + ico('calendar', 18, 1.5) + pVisit(r.visit) + '</p>' : '') + '</aside></div>');
+}
+function pThread(msgs, me, refHint, formName, hidden) {
+  var html = msgs.length ? msgs.map(function (m) { var mine = m.sender === me; return '<div class="pb ' + (mine ? 'mine' : 'theirs') + '">' + (m.ref ? '<a class="pb-ref" href="' + (me === 'client' ? '#/account/r/' : '#/admin/r/') + esc(m.ref) + '">' + esc(m.ref) + '</a>' : '') + '<p>' + esc(m.body).replace(/\n/g, '<br>') + '</p><small>' + (m.sender === 'boutique' ? 'MtlMaison' : (me === 'client' ? pt('you') : pt('client'))) + ' · ' + pDate(m.created, true) + '</small></div>'; }).join('') : '';
+  setTimeout(function () { var th = document.getElementById('pthread'); if (th) th.scrollTop = th.scrollHeight; }, 0);
+  return '<div class="pthread" id="pthread">' + (html || pEmpty('jewelry', pt('noMsg'), pt('noMsgP'))) + '</div><form class="pcompose" data-pf="' + formName + '" novalidate>' + (hidden || '') + '<input type="hidden" name="ref" value="' + esc(refHint || '') + '">' + (refHint ? '<span class="pc-ref">' + pt('aboutReq') + ' ' + esc(refHint) + '</span>' : '') + '<label class="sr-only" for="pc-body">' + pt('writeMsg') + '</label><textarea id="pc-body" name="body" rows="2" placeholder="' + esc(pt('writeMsg')) + '"></textarea><button class="btn" type="submit">' + pt('send') + '</button></form>';
+}
+function pMessages(ref) {
+  var d = A.me; if (pUnread(d)) { d.messages.forEach(function (m) { if (m.sender === 'boutique') m.seen = 1; }); papi('/api/me/seen', {}); }
+  return pShell('messages', '<h1 class="phead">' + pt('messages') + '</h1><p class="muted">MtlMaison · Montréal</p>' + pMsgBox() + pThread(d.messages, 'client', ref || '', 'msg'));
+}
+function pVisits() {
+  var d = A.me, v = d.requests.filter(function (r) { return r.visit; }).sort(function (a, b) { return new Date(b.visit) - new Date(a.visit); });
+  var list = v.map(function (r) { var vd = new Date(r.visit); return '<div class="pvisit"><span class="pcal"><small>' + (isNaN(vd) ? '' : vd.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', { month: 'short' }).toUpperCase()) + '</small><strong>' + (isNaN(vd) ? '·' : vd.getDate()) + '</strong></span><div><span class="eyebrow">' + pt('reqT') + ' ' + esc(r.ref) + '</span><p class="serif">' + pVisit(r.visit) + '</p><p class="muted small">Montréal</p></div><div class="pbtns col"><a class="btn-link" href="#/account/messages/' + esc(r.ref) + '">' + pt('reschedule') + '</a><a class="btn-link" href="#/account/messages/' + esc(r.ref) + '">' + pt('cancelV') + '</a></div></div>'; }).join('');
+  return pShell('visits', '<h1 class="phead">' + pt('visits') + '</h1>' + (list || pEmpty('watches', pt('noVisit'), pt('noVisitP'), '<a class="btn" href="#/book">' + pt('bookVisit') + '</a>')) + (list ? '<a class="btn-o" href="#/book">' + pt('bookVisit') + '</a>' : ''));
+}
+function pFavs() { var list = favs.map(byId).filter(Boolean); return pShell('favourites', '<h1 class="phead">' + pt('favs') + '</h1>' + (list.length ? grid(list) : pEmpty('purses_w', t('favEmpty'), t('favEmptyP'), '<a class="btn" href="#/c/all">' + pt('browse') + '</a>'))); }
+function pMe() {
+  var u = A.me.user;
+  return pShell('me', '<h1 class="phead">' + pt('meT') + '</h1>' + pMsgBox() +
+    '<form class="pform pcard" data-pf="me" novalidate>' + pField('name', pt('name'), 'text', u.name, ' autocomplete="name"') + '<label class="field">' + pt('email') + '<input type="email" value="' + esc(u.email) + '" disabled></label>' + pField('phone', pt('phone'), 'tel', u.phone, ' autocomplete="tel"') +
+    '<label class="field">' + pt('language') + '<select name="lang"><option value="en"' + (u.lang !== 'fr' ? ' selected' : '') + '>English</option><option value="fr"' + (u.lang === 'fr' ? ' selected' : '') + '>Français</option></select></label>' + pField('sizes', pt('sizes'), 'text', u.sizes, ' placeholder="' + esc(pt('sizesPh')) + '"') +
+    '<label class="pcheck"><input type="checkbox" name="news"' + (u.news ? ' checked' : '') + '> ' + pt('news') + '</label><button class="btn" type="submit">' + pt('save') + '</button></form>' +
+    '<form class="pform pcard" data-pf="pw" novalidate><h2 class="title">' + pt('pwT') + '</h2>' + pField('current', pt('curPw'), 'password', '', ' autocomplete="current-password"') + pField('next', pt('newPw'), 'password', '', ' autocomplete="new-password"') + '<p class="muted small">' + pt('pwRule') + '</p><button class="btn-o" type="submit">' + pt('save') + '</button></form>' +
+    '<form class="pform pcard danger" data-pf="delete" novalidate><h2 class="title">' + pt('delT') + '</h2><p class="muted">' + pt('delP') + '</p><label class="pcheck"><input type="checkbox" name="sure"> ' + pt('delConfirm') + '</label><button class="btn-o" type="submit">' + pt('delBtn') + '</button></form>' +
+    '<button type="button" class="btn-link" data-pa="logout">' + pt('signout') + '</button>');
+}
+function pageAccount(r) {
+  var sub = r.sub || '';
+  if (sub === 'forgot') return pForgot();
+  if (sub === 'create') return pCreate('');
+  if (!A.loaded) { loadMe(); return pLoading(); }
+  if (!A.me) return pSignIn(false);
+  if (sub === 'requests') return pRequests();
+  if (sub === 'r') return pReqDetail(r.ref || '');
+  if (sub === 'messages') return pMessages(r.ref || '');
+  if (sub === 'visits') return pVisits();
+  if (sub === 'favourites') return pFavs();
+  if (sub === 'me') return pMe();
+  return pHome();
+}
+
+/* ----- owner admin ----- */
+var ASTAT = ['new', 'searching', 'price_sent', 'changes', 'accepted', 'preparing', 'ready', 'done', 'closed'];
+function aShell(tab, body) {
+  var d = A.ad, unread = d.messages.filter(function (m) { return m.sender === 'client' && !m.seen; }).length, fresh = d.requests.filter(function (r) { return r.status === 'new' || r.status === 'changes'; }).length;
+  return '<main id="main" tabindex="-1" class="wrap page portal admin"><div class="ahead"><p class="eyebrow">MtlMaison · ' + pt('admin') + '</p><nav class="atabs">' +
+    [['', 'aRequests', fresh], ['messages', 'aMessages', unread], ['clients', 'aClients', 0]].map(function (n) { return '<a href="#/admin' + (n[0] ? '/' + n[0] : '') + '"' + (tab === n[0] ? ' aria-current="page"' : '') + '>' + pt(n[1]) + (n[2] ? '<b>' + n[2] + '</b>' : '') + '</a>'; }).join('') +
+    '</nav><button type="button" class="btn-link" data-pa="logout">' + pt('signout') + '</button></div>' + pMsgBox() + body + '</main>';
+}
+function aUser(uid) { return (A.ad.users || []).filter(function (u) { return u.id === uid; })[0]; }
+function aRequests() {
+  var d = A.ad, f = S.aStat || '', list = d.requests.filter(function (r) { return !f || r.status === f; });
+  var chips = '<div class="chips scroll">' + [''].concat(ASTAT).map(function (s) { var n = s ? d.requests.filter(function (r) { return r.status === s; }).length : d.requests.length; return '<button type="button" class="chip' + (f === s ? ' on' : '') + '" data-pa="astat" data-s="' + s + '">' + (s ? stLabel({ method: 'pickup' }, s) : pt('all')) + ' <em>' + n + '</em></button>'; }).join('') + '</div>';
+  var rows = list.map(function (r) { return '<tr><td><a href="#/admin/r/' + esc(r.ref) + '">' + esc(r.ref) + '</a></td><td>' + esc(r.name || r.email || '—') + '</td><td>' + r.items.length + ' ' + pt(r.items.length === 1 ? 'piece' : 'pieces') + (r.items.some(function (i) { return i.special; }) ? ' · ' + pt('special') : '') + '</td><td>' + pt(r.method === 'delivery' ? 'delivery' : 'pickup') + '</td><td>' + stChip(r) + '</td><td>' + pDate(r.updated, true) + '</td></tr>'; }).join('');
+  return aShell('', '<h1 class="phead">' + pt('aRequests') + '</h1>' + chips + (rows ? '<div class="atable-wrap"><table class="atable"><thead><tr><th>Ref</th><th>' + pt('client') + '</th><th>' + pt('pieces') + '</th><th>' + pt('how') + '</th><th>' + pt('status') + '</th><th>' + pt('updated') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : pEmpty('purses_w', pt('noReq'), '')));
+}
+function aReq(ref) {
+  var d = A.ad, r = d.requests.filter(function (x) { return x.ref === ref; })[0];
+  if (!r) return aShell('', pEmpty('purses_w', pt('notFound'), '', '<a class="btn" href="#/admin">' + pt('backList') + '</a>'));
+  var u = r.uid ? aUser(r.uid) : null;
+  var priceRows = r.items.map(function (i, k) { var it = byId(i.id); return '<li><span class="pr-art" aria-hidden="true">' + pieceArt(i.id, 44) + '</span><span class="pr-txt"><strong>' + esc(i.label || i.id) + '</strong><small>' + esc(i.id) + (it ? ' · ' + t('lvlLbl') + ' ' + (lvlOf(it) ? new Array(lvlOf(it) + 1).join('$') : '—') : '') + (i.special ? ' · ' + pt('special') : '') + '</small></span><input name="p' + k + '" value="' + esc(r.prices[k] || '') + '" aria-label="' + pt('pricesFor') + ' ' + esc(i.label || i.id) + '" placeholder="0 $"></li>'; }).join('');
+  var thread = u ? pThread(d.messages.filter(function (m) { return m.uid === u.id; }), 'boutique', ref, 'amsg', '<input type="hidden" name="uid" value="' + u.id + '">') : '<p class="muted">' + pt('noClient') + '</p>';
+  return aShell('', '<a class="btn-link pback" href="#/admin">' + ico('back', 16, 1.6) + pt('backList') + '</a><div class="pdet-head"><div><p class="eyebrow">' + esc(ref) + ' · ' + pDate(r.created, true) + '</p><h1 class="phead">' + esc(r.name || '—') + '</h1><p class="muted">' + esc(r.email) + (r.phone ? ' · ' + esc(r.phone) : '') + ' · ' + (r.lang === 'fr' ? 'Français' : 'English') + ' · ' + (r.method === 'delivery' ? pt('delivery') + ' · ' + esc(r.place) : pt('pickup')) + (u && u.sizes ? ' · ' + esc(u.sizes) : '') + '</p></div>' + stChip(r) + '</div>' +
+    (r.note ? '<p class="pnote-box"><strong>' + pt('note') + ':</strong> ' + esc(r.note) + '</p>' : '') +
+    '<div class="pdet"><div class="pdet-main"><form class="pform pcard" data-pf="price" novalidate><input type="hidden" name="ref" value="' + esc(ref) + '"><input type="hidden" name="n" value="' + r.items.length + '"><h2 class="title">' + pt('pricesFor') + '</h2><ul class="prows edit">' + priceRows + '</ul>' + pField('total', pt('total'), 'text', r.total, ' placeholder="0 $"') +
+    '<label class="field">' + pt('noteClient') + '<textarea name="note" rows="3" placeholder="' + esc((r.lang === 'fr' ? 'Bonjour ' : 'Hi ') + ((r.name || '').split(' ')[0]) + ', …') + '">' + esc(r.pnote || '') + '</textarea></label><button class="btn" type="submit">' + pt('sendPrice') + '</button></form>' +
+    '<div class="pcard"><h2 class="title">' + pt('aMessages') + '</h2>' + thread + '</div></div>' +
+    '<aside class="pdet-side"><form class="pform pcard" data-pf="status" novalidate><input type="hidden" name="ref" value="' + esc(ref) + '"><label class="field">' + pt('changeStatus') + '<select name="status">' + ASTAT.map(function (s) { return '<option value="' + s + '"' + (r.status === s ? ' selected' : '') + '>' + stLabel(r, s) + '</option>'; }).join('') + '</select></label><button class="btn-o" type="submit">' + pt('save') + '</button></form>' +
+    '<form class="pform pcard" data-pf="visit" novalidate><input type="hidden" name="ref" value="' + esc(ref) + '">' + pField('visit', pt('setVisit'), 'datetime-local', r.visit) + '<button class="btn-o" type="submit">' + pt('save') + '</button></form>' +
+    '<div class="pcard"><h2 class="title">' + pt('whereAt') + '</h2>' + pTimeline(r) + '</div>' +
+    (u ? '<div class="pcard"><button type="button" class="btn-link" data-pa="reset-link" data-uid="' + u.id + '">' + pt('resetLink') + '</button>' + (A.link ? '<p class="muted small">' + pt('resetLinkP') + '</p><input class="plinkbox" readonly value="' + esc(A.link) + '" onclick="this.select()">' : '') + '</div>' : '') + '</aside></div>');
+}
+function aMessages(uid) {
+  var d = A.ad, byU = {};
+  d.messages.forEach(function (m) { (byU[m.uid] = byU[m.uid] || []).push(m); });
+  var ids = Object.keys(byU).map(Number).sort(function (a, b) { var x = byU[a][byU[a].length - 1].created, y = byU[b][byU[b].length - 1].created; return y - x; });
+  var list = ids.map(function (id) { var u = aUser(id) || { email: '#' + id }, last = byU[id][byU[id].length - 1], un = byU[id].filter(function (m) { return m.sender === 'client' && !m.seen; }).length; return '<a class="pmsg-prev' + (id === uid ? ' on' : '') + '" href="#/admin/m/' + id + '"><strong>' + esc(u.name || u.email) + (un ? ' <b class="pbadge">' + un + ' ' + pt('unread') + '</b>' : '') + '</strong><span>' + esc(last.body).slice(0, 90) + '</span><small>' + pDate(last.created, true) + '</small></a>'; }).join('');
+  var u = uid ? aUser(uid) : null;
+  var right = u ? '<div class="pcard"><h2 class="title">' + esc(u.name || u.email) + '</h2><p class="muted small">' + esc(u.email) + (u.phone ? ' · ' + esc(u.phone) : '') + '</p>' + pThread(byU[uid] || [], 'boutique', '', 'amsg', '<input type="hidden" name="uid" value="' + uid + '">') + '</div>' : '';
+  return aShell('messages', '<h1 class="phead">' + pt('aMessages') + '</h1><div class="amsgs"><div>' + (list || pEmpty('jewelry', pt('noMsg'), '')) + '</div><div>' + right + '</div></div>');
+}
+function aClients() {
+  var d = A.ad, rows = d.users.map(function (u) { var n = d.requests.filter(function (r) { return r.uid === u.id; }).length; return '<tr><td>' + esc(u.name || '—') + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.phone || '') + '</td><td>' + esc(u.sizes || '') + '</td><td>' + n + '</td><td>' + pDate(u.created) + '</td><td><a class="btn-link" href="#/admin/m/' + u.id + '">' + pt('aMessages') + '</a></td></tr>'; }).join('');
+  return aShell('clients', '<h1 class="phead">' + pt('aClients') + '</h1>' + (rows ? '<div class="atable-wrap"><table class="atable"><thead><tr><th>' + pt('name') + '</th><th>' + pt('email') + '</th><th>' + pt('phone') + '</th><th>' + pt('sizes') + '</th><th>' + pt('reqs') + '</th><th>' + pt('joined') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : pEmpty('tops_w', pt('aClients'), '')));
+}
+function pageAdmin(r) {
+  if (!A.loaded) { loadMe(); return pLoading(); }
+  if (!A.me || A.me.user.role !== 'admin') return pSignIn(true);
+  if (!A.adLoaded) { loadAdmin(); return pLoading(); }
+  if (!A.ad) return pSignIn(true);
+  if (r.sub === 'r') return aReq(r.ref || '');
+  if (r.sub === 'messages') return aMessages(0);
+  if (r.sub === 'm') return aMessages(+r.ref || 0);
+  if (r.sub === 'clients') return aClients();
+  return aRequests();
+}
+
+/* ----- portal events ----- */
+function pDone(j, okMsg, then) {
+  A.busy = false;
+  if (!j.ok) { A.err = pErr(j.error); A.ok = ''; render(true); return false; }
+  A.err = ''; A.ok = okMsg || ''; if (then) then(); else render(true);
+  return true;
+}
+function pRefresh(admin) { A.loaded = false; if (admin) A.adLoaded = false; render(true); }
+document.addEventListener('submit', function (ev) {
+  var f = ev.target, kind = f.getAttribute && f.getAttribute('data-pf'); if (!kind) return;
+  ev.preventDefault();
+  var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
+  A.err = ''; A.ok = '';
+  function pwCheck() { if ((v.password || '').length < 8) { A.err = pt('errPw'); render(true); return false; } if (v.password !== v.password2) { A.err = pt('errMatch'); render(true); return false; } return true; }
+  if (kind === 'login') { A.busy = true; papi('/api/auth/login', { email: v.email, password: v.password, remember: v.remember }).then(function (j) { pDone(j, '', function () { pRefresh(true); }); }); }
+  else if (kind === 'forgot') papi('/api/auth/forgot', { email: v.email }).then(function (j) { pDone(j, pt('forgotDone')); });
+  else if (kind === 'create') { if (!pwCheck()) return; papi('/api/auth/create', { claim: v.claim, ref: v.ref, email: v.email, password: v.password, lang: lang }).then(function (j) { pDone(j, '', function () { A.loaded = false; if (S.sent) S.sent = null; location.hash = v.goto || '#/account'; render(true); }); }); }
+  else if (kind === 'reset') { if (!pwCheck()) return; papi('/api/auth/reset', { token: v.token, password: v.password }).then(function (j) { pDone(j, '', function () { A.loaded = false; location.hash = '#/account'; }); }); }
+  else if (kind === 'admin-setup') { if ((v.password || '').length < 8) { A.err = pt('errPw'); render(true); return; } papi('/api/auth/admin-setup', { code: v.code, email: v.email, password: v.password }).then(function (j) { pDone(j, '', function () { A.codeSent = false; pRefresh(true); }); }); }
+  else if (kind === 'respond') { if (!(v.message || '').trim()) return; papi('/api/me/respond', { ref: v.ref, choice: 'change', message: v.message }).then(function (j) { A.change = ''; pDone(j, '', function () { pRefresh(); }); }); }
+  else if (kind === 'msg') { if (!(v.body || '').trim()) return; papi('/api/me/message', { ref: v.ref, body: v.body }).then(function (j) { pDone(j, '', function () { pRefresh(); }); }); }
+  else if (kind === 'me') papi('/api/me/update', { name: v.name, phone: v.phone, lang: v.lang, sizes: v.sizes, news: v.news }).then(function (j) { pDone(j, pt('saved'), function () { A.loaded = false; render(true); }); });
+  else if (kind === 'pw') { if ((v.next || '').length < 8) { A.err = pt('errPw'); render(true); return; } papi('/api/me/password', { current: v.current, next: v.next }).then(function (j) { pDone(j, pt('saved')); }); }
+  else if (kind === 'delete') { if (!v.sure) return; papi('/api/me/delete', {}).then(function (j) { pDone(j, '', function () { A.me = null; location.hash = '#/'; }); }); }
+  else if (kind === 'price') { var p = []; for (var i = 0; i < +v.n; i++) p.push(v['p' + i] || ''); papi('/api/admin/price', { ref: v.ref, prices: p, total: v.total, note: v.note }).then(function (j) { pDone(j, pt('saved'), function () { pRefresh(true); }); }); }
+  else if (kind === 'status') papi('/api/admin/status', { ref: v.ref, status: v.status }).then(function (j) { pDone(j, pt('saved'), function () { pRefresh(true); }); });
+  else if (kind === 'visit') papi('/api/admin/visit', { ref: v.ref, visit: v.visit }).then(function (j) { pDone(j, pt('saved'), function () { pRefresh(true); }); });
+  else if (kind === 'amsg') { if (!(v.body || '').trim()) return; papi('/api/admin/message', { uid: v.uid, ref: v.ref, body: v.body }).then(function (j) { pDone(j, '', function () { pRefresh(true); }); }); }
+});
+document.addEventListener('click', function (ev) {
+  var el = ev.target.closest && ev.target.closest('[data-pa]'); if (!el) return;
+  var a = el.getAttribute('data-pa'); A.err = ''; A.ok = '';
+  if (a === 'logout') papi('/api/auth/logout', {}).then(function () { A.me = null; A.ad = null; A.loaded = true; A.adLoaded = false; location.hash = '#/account'; render(false); });
+  else if (a === 'admin-code') papi('/api/auth/admin-code', {}).then(function (j) { if (j.ok) A.codeSent = true; else A.err = pErr(j.error); render(true); });
+  else if (a === 'im-in') papi('/api/me/respond', { ref: el.getAttribute('data-ref'), choice: 'in' }).then(function (j) { pDone(j, '', function () { pRefresh(); }); });
+  else if (a === 'change-on') { A.change = el.getAttribute('data-ref'); render(true); }
+  else if (a === 'change-off') { A.change = ''; render(true); }
+  else if (a === 'astat') { S.aStat = el.getAttribute('data-s'); render(true); }
+  else if (a === 'reset-link') papi('/api/admin/reset-link', { uid: +el.getAttribute('data-uid') }).then(function (j) { A.link = j.ok ? j.link : ''; if (!j.ok) A.err = pErr(j.error); render(true); });
+});
+window.addEventListener('hashchange', function () { A.err = ''; A.ok = ''; A.link = ''; A.change = ''; var th = document.getElementById('pthread'); if (th) th.scrollTop = th.scrollHeight; });
 
 /* ---------- pages ---------- */
 function pageHome() {
@@ -776,7 +1068,7 @@ function pageCart() {
   if (S.sent) {
     var nx = [0, 2, 3].map(function (i, k) { return '<li>' + esc(t('sTitle')[i]) + '</li>'; }).join('');
     return '<main id="main" tabindex="-1" class="wrap page book">' + head + '<div class="done"><span class="done-ico" style="color:var(--caramel)">' + ico('check', 56, 1.4) + '</span><h1>' + t('sentCartT') + '</h1><p>' + esc(S.sent.mailed ? t('sentCartP2')(S.sent.email) : t('sentCartP')(S.sent.email)) + '</p>' +
-      '<p class="refbox"><span class="eyebrow">' + t('refL') + '</span><strong class="serif">' + esc(S.sent.ref) + '</strong></p><p class="muted" style="margin:0">' + t('refNote') + '</p>' +
+      '<p class="refbox"><span class="eyebrow">' + t('refL') + '</span><strong class="serif">' + esc(S.sent.ref) + '</strong></p><p class="muted" style="margin:0">' + t('refNote') + '</p>' + pClaimCard(S.sent) +
       '<div class="hero-btns" style="width:100%"><a class="btn" href="#/how">' + t('howNav') + '</a><a class="btn-o" href="#/c/all">' + t('browse') + '</a></div></div></main>';
   }
   var items = cartItems();
@@ -934,7 +1226,7 @@ function render(keepScroll) {
 function renderMain(keepScroll) {
   var r = route(), y = window.scrollY;
   var animMenu = S.menuAnim, animSheet = S.sheetAnim; S.menuAnim = false; S.sheetAnim = false;
-  var body = { home: pageHome, cat: pageCat, item: pageItem, favourites: pageFavs, search: pageSearch, book: pageBook, privacy: pagePrivacy, cart: pageCart, how: pageHow, reply: pageReply }[r.n];
+  var body = { account: pageAccount, admin: pageAdmin, create: function (r) { return pCreate(r.claim); }, reset: function (r) { return pReset(r.token); }, home: pageHome, cat: pageCat, item: pageItem, favourites: pageFavs, search: pageSearch, book: pageBook, privacy: pagePrivacy, cart: pageCart, how: pageHow, reply: pageReply }[r.n];
   appEl.innerHTML = header(r) + (body ? body(r) : page404()) + footer() + mobileMenu(!animMenu) + sheetHtml(!animSheet) +
     ((S.menu || S.sheet) ? '' : '<button class="fab" data-act="ask-general" aria-label="' + t('contactUs') + '">' + ico('message', 26, 1.5) + '</button>');
   document.documentElement.lang = lang;
@@ -1068,7 +1360,7 @@ function submitCart() {
   S.sending = true; render(true);
   var email = C.email.trim();
   postJSON('/api/request', { lang: lang, name: C.name.trim(), email: email, phone: C.phone.trim(), method: C.method, place: C.place.trim(), note: C.note.trim(), website: C.website || '', items: cartItems().map(function (i) { return { id: i.id, label: itemLabel(i), special: isOut(i) }; }) })
-    .then(function (j) { S.sending = false; S.sent = { ref: j.ref, email: email, mailed: !!j.mailed }; cart = []; saveCart(); S.bump = false; render(false); window.scrollTo(0, 0); })
+    .then(function (j) { S.sending = false; S.sent = { ref: j.ref, email: email, mailed: !!j.mailed, claim: j.claim || '', hasAccount: !!j.hasAccount }; A.loaded = false; cart = []; saveCart(); S.bump = false; render(false); window.scrollTo(0, 0); })
     .catch(function (er) {
       S.sending = false; S.failCode = er && er.code; S.fail = true;
       if (er && er.code === 'invalid' && er.fields && er.fields.length) {

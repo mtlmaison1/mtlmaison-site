@@ -1,6 +1,7 @@
 // MtlMaison: receives cart requests and "I'm in" / change replies and emails them to the owner.
 // Everything else is served as static files from ./public.
 import { EmailMessage } from 'cloudflare:email';
+export { Store } from './store.js';
 
 const FROM = 'requests@mtlmaison.ca';
 const TO = 'mtlmaison1@gmail.com'; // must be a verified destination in Cloudflare Email Routing
@@ -164,7 +165,9 @@ async function handleRequest(env, data) {
   ].filter((l) => l !== null).join('\n');
   await sendMail(env, { subject: `New request ${ref} · ${items.length} piece${items.length > 1 ? 's' : ''} · ${method} · ${name}`, body, replyTo: email });
   const mailed = await sendClientMail(env, email, clientEmail({ lang: data.lang, name, ref, method, place, items }));
-  return json({ ok: true, ref, mailed });
+  let space = {};
+  try { space = await store(env).addRequest({ ref, email, name, phone, lang: data.lang === 'fr' ? 'fr' : 'en', method, place, note, items }); } catch (e) { console.error('STORE_FAILED', String(e && e.message || e)); }
+  return json({ ok: true, ref, mailed, hasAccount: !!space.hasAccount, claim: space.claim || '' });
 }
 
 async function handleReply(env, data) {
@@ -184,6 +187,98 @@ async function handleReply(env, data) {
   return json({ ok: true });
 }
 
+
+// ---------- client portal ----------
+const store = (env) => env.STORE.get(env.STORE.idFromName('main'));
+const getCookie = (req, k) => { const m = (req.headers.get('Cookie') || '').match(new RegExp('(?:^|;\\s*)' + k + '=([a-f0-9]{20,128})')); return m ? m[1] : ''; };
+const withSession = (res, t, days) => { res.headers.append('Set-Cookie', 'mm_s=' + t + '; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=' + Math.round(days * 86400)); return res; };
+const clearSession = (res) => { res.headers.append('Set-Cookie', 'mm_s=; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=0'); return res; };
+const okPw = (p) => typeof p === 'string' && p.length >= 8 && p.length <= 200;
+const STAT = ['new', 'searching', 'price_sent', 'changes', 'accepted', 'preparing', 'ready', 'done', 'closed'];
+const safeMail = async (env, m) => { try { await sendMail(env, m); } catch (e) { console.error('OWNER_MAIL_FAILED', String(e && e.message || e)); } };
+
+async function handlePortal(request, env, path, data, origin) {
+  const S = store(env), t = getCookie(request, 'mm_s');
+  const site = origin || 'https://mtlmaison.ca';
+  // public auth routes
+  if (path === '/api/auth/login') {
+    const r = await S.login({ email: oneLine(data.email, 254), password: String(data.password || ''), remember: !!data.remember });
+    if (r.error) return json({ ok: false, error: r.error }, r.error === 'locked' ? 429 : 401);
+    return withSession(json({ ok: true, role: r.role }), r.session, data.remember ? 30 : 1);
+  }
+  if (path === '/api/auth/logout') { if (t) await S.logout(t); return clearSession(json({ ok: true })); }
+  if (path === '/api/auth/create') {
+    if (!okPw(data.password)) return json({ ok: false, error: 'password' }, 400);
+    const r = await S.createSpace({ claim: oneLine(data.claim, 80), ref: oneLine(data.ref, 20), email: oneLine(data.email, 254), password: data.password, name: oneLine(data.name, 100), lang: data.lang === 'fr' ? 'fr' : data.lang === 'en' ? 'en' : '' });
+    if (r.error) return json({ ok: false, error: r.error }, 400);
+    return withSession(json({ ok: true }), r.session, 30);
+  }
+  if (path === '/api/auth/forgot') {
+    const email = oneLine(data.email, 254).toLowerCase();
+    if (isEmail(email)) {
+      const r = await S.forgot(email);
+      if (r) {
+        const link = site + '/#/reset/' + r.token, fr = r.lang === 'fr';
+        const text = (fr ? 'Bonjour ' + (r.name || '') + ',\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valide 2 heures) :\n' : 'Hi ' + (r.name || '') + ',\n\nTo choose a new password, open this link (valid for 2 hours):\n') + link + (fr ? '\n\nSi vous n’avez rien demandé, ignorez ce courriel.\n\nMtlMaison' : '\n\nIf you did not ask for this, you can ignore this email.\n\nMtlMaison');
+        const mailed = await sendClientMail(env, email, { subject: fr ? 'Réinitialiser votre mot de passe MtlMaison' : 'Reset your MtlMaison password', text, html: '<p>' + escH(text).replace(/\n/g, '<br>') + '</p>' });
+        if (!mailed) await safeMail(env, { subject: 'Password reset asked · ' + email, body: email + ' asked to reset their password.\n\nWe could not email them automatically yet. Send them this link yourself (valid 2 hours):\n' + link, replyTo: email });
+      }
+    }
+    return json({ ok: true });
+  }
+  if (path === '/api/auth/reset') {
+    if (!okPw(data.password)) return json({ ok: false, error: 'password' }, 400);
+    const r = await S.resetPw({ token: oneLine(data.token, 80), password: data.password });
+    if (r.error) return json({ ok: false, error: r.error }, 400);
+    return withSession(json({ ok: true }), r.session, 30);
+  }
+  if (path === '/api/auth/admin-code') {
+    const code = await S.adminCode();
+    await sendMail(env, { subject: 'Your MtlMaison admin code: ' + code, body: 'Someone asked to set up an owner account on the MtlMaison website.\n\nCode: ' + code + '\n\nIt works for 15 minutes. If this was not you, ignore this email: nothing happens without the code.' });
+    return json({ ok: true });
+  }
+  if (path === '/api/auth/admin-setup') {
+    const email = oneLine(data.email, 254);
+    if (!isEmail(email) || !okPw(data.password)) return json({ ok: false, error: 'invalid' }, 400);
+    const r = await S.adminSetup({ email, code: oneLine(data.code, 10), password: data.password, name: oneLine(data.name, 100) });
+    if (r.error) return json({ ok: false, error: r.error }, 400);
+    return withSession(json({ ok: true }), r.session, 30);
+  }
+  // signed-in routes
+  const me = await S.whoami(t);
+  if (!me) return clearSession(json({ ok: false, error: 'signin' }, 401));
+  if (path === '/api/me') { const d = await S.me(me.id); return json({ ok: true, ...d }); }
+  if (path === '/api/me/update') { await S.updateMe(me.id, { name: oneLine(data.name, 100), phone: oneLine(data.phone, 40), lang: data.lang === 'fr' ? 'fr' : 'en', sizes: oneLine(data.sizes, 200), news: !!data.news }); return json({ ok: true }); }
+  if (path === '/api/me/password') { if (!okPw(data.next)) return json({ ok: false, error: 'password' }, 400); const r = await S.changePw(me.id, String(data.current || ''), data.next); return json(r.error ? { ok: false, error: r.error } : { ok: true }, r.error ? 400 : 200); }
+  if (path === '/api/me/delete') { await S.deleteMe(me.id); await safeMail(env, { subject: 'Account deleted · ' + me.email, body: me.email + ' deleted their client space. Their requests stay in your list without personal details.' }); return clearSession(json({ ok: true })); }
+  if (path === '/api/me/seen') { await S.seen(me.id, 'client'); return json({ ok: true }); }
+  if (path === '/api/me/respond') {
+    const ref = oneLine(data.ref, 20).toUpperCase(), choice = data.choice === 'in' ? 'in' : 'change', msg = clean(data.message, 2000);
+    if (choice === 'change' && !msg) return json({ ok: false, error: 'message' }, 400);
+    const r = await S.respond(me.id, ref, choice, msg); if (r.error) return json({ ok: false, error: r.error }, 404);
+    await safeMail(env, { subject: (choice === 'in' ? "I'M IN · " : 'Changes requested · ') + ref + ' · ' + (me.name || me.email), body: (choice === 'in' ? me.email + ' accepted the price for ' + ref + '.' : me.email + ' asked for changes on ' + ref + ':\n\n' + msg) + '\n\nOpen your admin: ' + site + '/#/admin', replyTo: me.email });
+    return json({ ok: true });
+  }
+  if (path === '/api/me/message') {
+    const body = clean(data.body, 2000); if (!body) return json({ ok: false, error: 'message' }, 400);
+    await S.clientMsg(me.id, oneLine(data.ref, 20).toUpperCase(), body);
+    await safeMail(env, { subject: 'New message · ' + (me.name || me.email), body: (me.name || me.email) + ' wrote:\n\n' + body + '\n\nAnswer in your admin: ' + site + '/#/admin', replyTo: me.email });
+    return json({ ok: true });
+  }
+  // owner routes
+  if (me.role !== 'admin') return json({ ok: false, error: 'forbidden' }, 403);
+  if (path === '/api/admin/data') return json({ ok: true, me, ...(await S.adminData()) });
+  if (path === '/api/admin/price') {
+    const prices = Array.isArray(data.prices) ? data.prices.slice(0, 40).map((p) => oneLine(p, 40)) : [];
+    return json(await S.setPrice(oneLine(data.ref, 20), prices, oneLine(data.total, 40), clean(data.note, 2000)));
+  }
+  if (path === '/api/admin/status') { const st = STAT.indexOf(data.status) > -1 ? data.status : ''; if (!st) return json({ ok: false, error: 'status' }, 400); return json(await S.setStatus(oneLine(data.ref, 20), st)); }
+  if (path === '/api/admin/visit') return json(await S.setVisit(oneLine(data.ref, 20), oneLine(data.visit, 80)));
+  if (path === '/api/admin/message') { const body = clean(data.body, 2000); if (!body) return json({ ok: false, error: 'message' }, 400); return json(await S.adminMsg(+data.uid || 0, oneLine(data.ref, 20), body)); }
+  if (path === '/api/admin/reset-link') { const r = await S.resetLink(+data.uid || 0); return json(r.error ? { ok: false } : { ok: true, link: site + '/#/reset/' + r.token }); }
+  return json({ ok: false, error: 'notfound' }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -192,6 +287,8 @@ export default {
       try { await sendMail(env, { subject: 'MtlMaison test email', body: 'If you read this, the website can email you.' }); return json({ ok: true, sent: true, note: 'Sent to ' + TO + '. Check Inbox, Spam and All Mail.' }); }
       catch (e) { const msg = String(e && e.message || e); console.error('selftest failed', msg); return json({ ok: false, error: msg, hint: mailHint(msg) }, 502); }
     }
+    const isGet = request.method === 'GET' && (url.pathname === '/api/me' || url.pathname === '/api/admin/data');
+    if (isGet) { try { return await handlePortal(request, env, url.pathname, {}, url.origin); } catch (e) { console.error('portal failed', String(e && e.message || e)); return json({ ok: false, error: 'server' }, 500); } }
     if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
     const origin = request.headers.get('Origin');
     if (origin) { try { if (!ALLOWED.test(new URL(origin).hostname)) return json({ ok: false, error: 'origin' }, 403); } catch (e) { return json({ ok: false, error: 'origin' }, 403); } }
@@ -201,6 +298,7 @@ export default {
     try {
       if (url.pathname === '/api/request') return await handleRequest(env, data);
       if (url.pathname === '/api/reply') return await handleReply(env, data);
+      if (/^\/api\/(auth|me|admin)(\/|$)/.test(url.pathname)) return await handlePortal(request, env, url.pathname, data, url.origin);
       return json({ ok: false, error: 'notfound' }, 404);
     } catch (e) {
       console.error('send failed', String(e && e.message || e), 'REQUEST_NOT_DELIVERED', JSON.stringify(data).slice(0, 3000));
