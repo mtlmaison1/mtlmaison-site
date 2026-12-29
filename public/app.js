@@ -539,7 +539,7 @@ document.addEventListener('keydown', function (ev) { if (ev.key !== 'Escape') re
 
 /* ---------- client portal + owner admin ---------- */
 var PT = {
-  en: { space: 'My space', spaceE: 'Your space', hello: 'Bonjour', signinT: 'Sign in to your space', signinP: 'Follow your requests, see your prices and talk with us in one place.', email: 'Email', password: 'Password',
+  en: { space: 'My space', spaceE: 'Your space', hello: 'Bonjour', signinT: 'Sign in to your space', suT: 'Create your account', suP: 'Save your favourites and sizes, follow your requests and talk with us in one place.', suBtn: 'Create my account', suHave: 'Already have an account? Sign in', newAcct: 'New to MtlMaison?', newAcctBtn: 'Create an account', phoneOpt: 'Phone (optional)', terms: 'By creating an account you accept our', privacy: 'privacy policy', errName: 'Please enter your name.', errEmail: 'Please enter a valid email.', errExistsSu: 'This email already has an account. Sign in, or choose a new password.', suWhy1: 'Follow every request and see your prices', suWhy2: 'Message us about a piece or a visit', suWhy3: 'Keep your sizes for faster requests', claimSignin: 'This email already has an account. Sign in and we’ll add this request to it.', signinAdd: 'Sign in', signinP: 'Follow your requests, see your prices and talk with us in one place.', email: 'Email', password: 'Password',
     remember: 'Remember me on this device', signin: 'Sign in', forgot: 'Forgot password?', newHere: 'New here? Your space is created with your first request.', haveRef: 'Already sent a request? Create your space',
     errWrong: 'That email and password don’t match.', errLocked: 'Too many tries. Wait 15 minutes, then try again.', errOffline: 'We could not reach the server. Check your connection and try again.', errGeneric: 'Something went wrong. Please try again.',
     forgotT: 'Choose a new password', forgotP: 'Enter the email of your space. We send you a link to choose a new password.', sendLink: 'Send me the link', forgotDone: 'If this email has a space, a link is on its way. It works for 2 hours. If nothing arrives, we send it to you ourselves within a day.',
@@ -563,7 +563,7 @@ var PT = {
     client: 'Client', how: 'How', status: 'Status', updated: 'Updated', pickup: 'Pickup', delivery: 'Delivery', sendPrice: 'Send the price', noteClient: 'Note to the client', changeStatus: 'Change status',
     setVisit: 'Set a visit', visitWhen: 'Date and time', clear: 'Clear', resetLink: 'Make a password link', resetLinkP: 'Send this link to the client. It works for 2 days.', joined: 'Joined', noClient: 'This request has no client space yet.',
     special: 'Special order', reqs: 'requests', note: 'Client note', unread: 'new', backList: 'Back to the list', pricesFor: 'Prices', notFound: 'Not found' },
-  fr: { space: 'Mon espace', spaceE: 'Votre espace', hello: 'Bonjour', signinT: 'Connexion à votre espace', signinP: 'Suivez vos demandes, voyez vos prix et écrivez-nous au même endroit.', email: 'Courriel', password: 'Mot de passe',
+  fr: { space: 'Mon espace', spaceE: 'Votre espace', hello: 'Bonjour', signinT: 'Connexion à votre espace', suT: 'Créer votre compte', suP: 'Gardez vos favoris et vos tailles, suivez vos demandes et écrivez-nous au même endroit.', suBtn: 'Créer mon compte', suHave: 'Déjà un compte? Se connecter', newAcct: 'Nouveau chez MtlMaison?', newAcctBtn: 'Créer un compte', phoneOpt: 'Téléphone (facultatif)', terms: 'En créant un compte, vous acceptez notre', privacy: 'politique de confidentialité', errName: 'Entrez votre nom.', errEmail: 'Entrez un courriel valide.', errExistsSu: 'Ce courriel a déjà un compte. Connectez-vous ou choisissez un nouveau mot de passe.', suWhy1: 'Suivez chaque demande et voyez vos prix', suWhy2: 'Écrivez-nous au sujet d’une pièce ou d’une visite', suWhy3: 'Gardez vos tailles pour des demandes plus rapides', claimSignin: 'Ce courriel a déjà un compte. Connectez-vous et nous y ajouterons cette demande.', signinAdd: 'Se connecter', signinP: 'Suivez vos demandes, voyez vos prix et écrivez-nous au même endroit.', email: 'Courriel', password: 'Mot de passe',
     remember: 'Rester connecté sur cet appareil', signin: 'Se connecter', forgot: 'Mot de passe oublié?', newHere: 'Nouveau? Votre espace est créé avec votre première demande.', haveRef: 'Déjà envoyé une demande? Créez votre espace',
     errWrong: 'Ce courriel et ce mot de passe ne correspondent pas.', errLocked: 'Trop d’essais. Attendez 15 minutes, puis réessayez.', errOffline: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.', errGeneric: 'Un problème est survenu. Réessayez.',
     forgotT: 'Choisir un nouveau mot de passe', forgotP: 'Entrez le courriel de votre espace. Nous vous envoyons un lien pour choisir un nouveau mot de passe.', sendLink: 'Envoyez-moi le lien', forgotDone: 'Si ce courriel a un espace, un lien est en route. Il fonctionne 2 heures. Si rien n’arrive, nous vous l’envoyons nous-mêmes d’ici un jour.',
@@ -597,7 +597,7 @@ function papi(path, body) {
 }
 function loadMe(force) { if (A.loading || (A.loaded && !force)) return; A.loading = true; papi('/api/me').then(function (j) { A.loading = false; A.loaded = true; A.me = j.ok ? j : null; render(true); }); }
 function loadAdmin(force) { if (A.adLoading || (A.adLoaded && !force)) return; A.adLoading = true; papi('/api/admin/data').then(function (j) { A.adLoading = false; A.adLoaded = true; A.ad = j.ok ? j : null; render(true); }); }
-function pErr(code) { return pt({ wrong: 'errWrong', locked: 'errLocked', offline: 'errOffline', nomatch: 'errNomatch', exists: 'errExists', expired: 'errExpired', password: 'errPw', code: 'errCode' }[code] || 'errGeneric'); }
+function pErr(code) { return pt({ existsSu: 'errExistsSu', name: 'errName', email: 'errEmail', wrong: 'errWrong', locked: 'errLocked', offline: 'errOffline', nomatch: 'errNomatch', exists: 'errExists', expired: 'errExpired', password: 'errPw', code: 'errCode' }[code] || 'errGeneric'); }
 function pDate(ts, withTime) { if (!ts) return ''; var d = new Date(ts), loc = lang === 'fr' ? 'fr-CA' : 'en-CA'; return d.toLocaleDateString(loc, { month: 'short', day: 'numeric' }) + (withTime ? ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }) : ''); }
 function pVisit(v) { if (!v) return ''; var d = new Date(v); if (isNaN(d)) return esc(v); var loc = lang === 'fr' ? 'fr-CA' : 'en-CA'; return d.toLocaleDateString(loc, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }); }
 function stLabel(r, s) { s = s || r.status; if (s === 'ready' || s === 'done') return pt('st_' + s + (r.method === 'delivery' ? '_d' : '_p')); return pt('st_' + s); }
@@ -620,7 +620,16 @@ function pSignIn(adminMode) {
     var setup = '<div class="psetup"><h2>' + pt('aSetupT') + '</h2><p class="muted">' + pt('aSetupP') + '</p>' + (A.codeSent ? '<p class="pok">' + pt('aCodeSent') + '</p><form class="pform" data-pf="admin-setup" novalidate>' + pField('code', pt('code'), 'text', '', ' inputmode="numeric" autocomplete="one-time-code"') + pField('email', pt('email'), 'email', 'mtlmaison1@gmail.com') + pField('password', pt('password'), 'password', '', ' autocomplete="new-password"') + '<p class="muted small">' + pt('pwRule') + '</p><button class="btn" type="submit">' + pt('aSetupBtn') + '</button></form>' : '<button type="button" class="btn-o" data-pa="admin-code">' + pt('aCode') + '</button>') + '</div>';
     return pAuthCard(pt('aSignT'), '', form + setup);
   }
-  return pAuthCard(pt('signinT'), pt('signinP'), form + '<p class="pnote">' + pt('newHere') + '</p><a class="btn-link" href="#/account/create">' + pt('haveRef') + '</a>');
+  return pAuthCard(pt('signinT'), pt('signinP'), form + '<div class="psu-cta"><p>' + pt('newAcct') + '</p><a class="btn-o" href="#/account/signup">' + pt('newAcctBtn') + '</a></div><a class="btn-link" href="#/account/create">' + pt('haveRef') + '</a>');
+}
+function pSignUp() {
+  var why = ['suWhy1', 'suWhy2', 'suWhy3'].map(function (k) { return '<li>' + ico('check', 16, 1.8) + pt(k) + '</li>'; }).join('');
+  return pAuthCard(pt('suT'), pt('suP'), '<ul class="psu-why">' + why + '</ul><form class="pform" data-pf="signup" novalidate>' +
+    pField('name', pt('name'), 'text', '', ' autocomplete="name" required') + pField('email', pt('email'), 'email', '', ' autocomplete="email" required') + pField('phone', pt('phoneOpt'), 'tel', '', ' autocomplete="tel"') + pPwFields() +
+    '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
+    '<label class="pcheck"><input type="checkbox" name="news"> ' + pt('news') + '</label>' +
+    '<p class="muted small">' + pt('terms') + ' <a href="#/privacy">' + pt('privacy') + '</a>.</p>' +
+    '<button class="btn" type="submit"' + (A.busy ? ' disabled' : '') + '>' + pt('suBtn') + '</button></form><a class="btn-link" href="#/account">' + pt('suHave') + '</a>');
 }
 function pForgot() { return pAuthCard(pt('forgotT'), pt('forgotP'), A.ok ? '<a class="btn-o" href="#/account">' + pt('signin') + '</a>' : '<form class="pform" data-pf="forgot" novalidate>' + pField('email', pt('email'), 'email', '', ' autocomplete="email"') + '<button class="btn" type="submit">' + pt('sendLink') + '</button></form><a class="btn-link" href="#/account">' + pt('signin') + '</a>'); }
 function pPwFields() { return pField('password', pt('password'), 'password', '', ' autocomplete="new-password"') + pField('password2', pt('pw2'), 'password', '', ' autocomplete="new-password"') + '<p class="muted small">' + pt('pwRule') + '</p>'; }
@@ -632,6 +641,7 @@ function pReset(tok) { return pAuthCard(pt('resetT'), pt('resetNote'), '<form cl
 function pClaimCard(sent) {
   if (sent.hasAccount) return '<div class="pclaim"><span aria-hidden="true">' + riso('purses_w', 54) + '</span><div><h2>' + pt('claimT') + '</h2><a class="btn" href="#/account/r/' + esc(sent.ref) + '">' + pt('inSpace') + '</a></div></div>';
   if (!sent.claim) return '';
+  if (A.claimSignin) return '<div class="pclaim"><span aria-hidden="true">' + riso('purses_w', 54) + '</span><div><h2>' + pt('claimT') + '</h2><p class="muted">' + pt('claimSignin') + '</p>' + pMsgBox() + '<form class="pform" data-pf="login" novalidate>' + pField('email', pt('email'), 'email', sent.email, ' autocomplete="email"') + pField('password', pt('password'), 'password', '', ' autocomplete="current-password"') + '<input type="hidden" name="remember" value="1"><a class="plink" href="#/account/forgot">' + pt('forgot') + '</a><button class="btn" type="submit">' + pt('signinAdd') + '</button></form></div></div>';
   return '<div class="pclaim"><span aria-hidden="true">' + riso('purses_w', 54) + '</span><div><h2>' + pt('claimT') + '</h2><p class="muted">' + pt('claimP') + '</p>' + pMsgBox() + '<form class="pform" data-pf="create" novalidate><input type="hidden" name="claim" value="' + esc(sent.claim) + '"><input type="hidden" name="goto" value="#/account/r/' + esc(sent.ref) + '">' + pPwFields() + '<button class="btn" type="submit">' + pt('createBtn') + '</button></form></div></div>';
 }
 
@@ -715,6 +725,7 @@ function pMe() {
 function pageAccount(r) {
   var sub = r.sub || '';
   if (sub === 'forgot') return pForgot();
+  if (sub === 'signup') { if (A.loaded && A.me) { location.hash = '#/account'; return pLoading(); } return pSignUp(); }
   if (sub === 'create') return pCreate('');
   if (!A.loaded) { loadMe(); return pLoading(); }
   if (!A.me) return pSignIn(false);
@@ -790,6 +801,12 @@ function pDone(j, okMsg, then) {
   A.err = ''; A.ok = okMsg || ''; if (then) then(); else render(true);
   return true;
 }
+function pAfterAuth() {
+  var c = S.sent && !S.sent.hasAccount && S.sent.claim, back = S.sent && S.sent.ref;
+  function done() { pRefresh(true); }
+  if (c) papi('/api/me/claim', { claim: c }).then(function (j) { if (j.ok) { S.sent = null; location.hash = '#/account/r/' + back; } done(); });
+  else done();
+}
 function pRefresh(admin) { A.loaded = false; if (admin) A.adLoaded = false; render(true); }
 document.addEventListener('submit', function (ev) {
   var f = ev.target, kind = f.getAttribute && f.getAttribute('data-pf'); if (!kind) return;
@@ -797,9 +814,15 @@ document.addEventListener('submit', function (ev) {
   var v = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) v[el.name] = el.type === 'checkbox' ? el.checked : el.value; });
   A.err = ''; A.ok = '';
   function pwCheck() { if ((v.password || '').length < 8) { A.err = pt('errPw'); render(true); return false; } if (v.password !== v.password2) { A.err = pt('errMatch'); render(true); return false; } return true; }
-  if (kind === 'login') { A.busy = true; papi('/api/auth/login', { email: v.email, password: v.password, remember: v.remember }).then(function (j) { pDone(j, '', function () { pRefresh(true); }); }); }
+  if (kind === 'login') { A.busy = true; papi('/api/auth/login', { email: v.email, password: v.password, remember: v.remember }).then(function (j) { pDone(j, '', function () { pAfterAuth(); }); }); }
+  else if (kind === 'signup') {
+    if (!(v.name || '').trim()) { A.err = pt('errName'); render(true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v.email || '').trim())) { A.err = pt('errEmail'); render(true); return; }
+    if (!pwCheck()) return;
+    A.busy = true; papi('/api/auth/signup', { name: v.name, email: v.email, phone: v.phone, password: v.password, news: v.news, website: v.website, lang: lang }).then(function (j) { if (!j.ok && j.error === 'exists') j.error = 'existsSu'; pDone(j, '', function () { location.hash = '#/account'; pAfterAuth(); }); });
+  }
   else if (kind === 'forgot') papi('/api/auth/forgot', { email: v.email }).then(function (j) { pDone(j, pt('forgotDone')); });
-  else if (kind === 'create') { if (!pwCheck()) return; papi('/api/auth/create', { claim: v.claim, ref: v.ref, email: v.email, password: v.password, lang: lang }).then(function (j) { pDone(j, '', function () { A.loaded = false; if (S.sent) S.sent = null; location.hash = v.goto || '#/account'; render(true); }); }); }
+  else if (kind === 'create') { if (!pwCheck()) return; papi('/api/auth/create', { claim: v.claim, ref: v.ref, email: v.email, password: v.password, lang: lang }).then(function (j) { if (!j.ok && j.error === 'exists' && v.claim) { A.claimSignin = true; A.err = ''; render(true); return; } pDone(j, '', function () { A.loaded = false; if (S.sent) S.sent = null; location.hash = v.goto || '#/account'; render(true); }); }); }
   else if (kind === 'reset') { if (!pwCheck()) return; papi('/api/auth/reset', { token: v.token, password: v.password }).then(function (j) { pDone(j, '', function () { A.loaded = false; location.hash = '#/account'; }); }); }
   else if (kind === 'admin-setup') { if ((v.password || '').length < 8) { A.err = pt('errPw'); render(true); return; } papi('/api/auth/admin-setup', { code: v.code, email: v.email, password: v.password }).then(function (j) { pDone(j, '', function () { A.codeSent = false; pRefresh(true); }); }); }
   else if (kind === 'respond') { if (!(v.message || '').trim()) return; papi('/api/me/respond', { ref: v.ref, choice: 'change', message: v.message }).then(function (j) { A.change = ''; pDone(j, '', function () { pRefresh(); }); }); }
@@ -1065,6 +1088,8 @@ function cartFieldHtml(id, label, type, extra) {
 }
 function pageCart() {
   var head = crumbs([[t('cart')]]);
+  if (!A.loaded) loadMe();
+  else if (A.me && A.me.user.role !== 'admin' && !S.C.filled) { var mu = A.me.user; S.C.filled = true; if (!S.C.name) S.C.name = mu.name || ''; if (!S.C.email) S.C.email = mu.email || ''; if (!S.C.phone) S.C.phone = mu.phone || ''; }
   if (S.sent) {
     var nx = [0, 2, 3].map(function (i, k) { return '<li>' + esc(t('sTitle')[i]) + '</li>'; }).join('');
     return '<main id="main" tabindex="-1" class="wrap page book">' + head + '<div class="done"><span class="done-ico" style="color:var(--caramel)">' + ico('check', 56, 1.4) + '</span><h1>' + t('sentCartT') + '</h1><p>' + esc(S.sent.mailed ? t('sentCartP2')(S.sent.email) : t('sentCartP')(S.sent.email)) + '</p>' +
@@ -1360,7 +1385,7 @@ function submitCart() {
   S.sending = true; render(true);
   var email = C.email.trim();
   postJSON('/api/request', { lang: lang, name: C.name.trim(), email: email, phone: C.phone.trim(), method: C.method, place: C.place.trim(), note: C.note.trim(), website: C.website || '', items: cartItems().map(function (i) { return { id: i.id, label: itemLabel(i), special: isOut(i) }; }) })
-    .then(function (j) { S.sending = false; S.sent = { ref: j.ref, email: email, mailed: !!j.mailed, claim: j.claim || '', hasAccount: !!j.hasAccount }; A.loaded = false; cart = []; saveCart(); S.bump = false; render(false); window.scrollTo(0, 0); })
+    .then(function (j) { S.sending = false; S.sent = { ref: j.ref, email: email, mailed: !!j.mailed, claim: j.claim || '', hasAccount: !!j.hasAccount }; A.claimSignin = !!j.taken; A.loaded = false; cart = []; saveCart(); S.bump = false; render(false); window.scrollTo(0, 0); })
     .catch(function (er) {
       S.sending = false; S.failCode = er && er.code; S.fail = true;
       if (er && er.code === 'invalid' && er.fields && er.fields.length) {

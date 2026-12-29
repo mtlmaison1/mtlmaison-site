@@ -139,7 +139,7 @@ async function sendClientMail(env, to, mail) {
   return false;
 }
 
-async function handleRequest(env, data) {
+async function handleRequest(env, data, request) {
   if (data.website) return json({ ok: true, ref: makeRef() }); // honeypot: pretend success
   const name = oneLine(data.name, 100), email = oneLine(data.email, 254), phone = oneLine(data.phone, 40);
   const method = data.method === 'delivery' ? 'delivery' : data.method === 'pickup' ? 'pickup' : '';
@@ -166,8 +166,8 @@ async function handleRequest(env, data) {
   await sendMail(env, { subject: `New request ${ref} · ${items.length} piece${items.length > 1 ? 's' : ''} · ${method} · ${name}`, body, replyTo: email });
   const mailed = await sendClientMail(env, email, clientEmail({ lang: data.lang, name, ref, method, place, items }));
   let space = {};
-  try { space = await store(env).addRequest({ ref, email, name, phone, lang: data.lang === 'fr' ? 'fr' : 'en', method, place, note, items }); } catch (e) { console.error('STORE_FAILED', String(e && e.message || e)); }
-  return json({ ok: true, ref, mailed, hasAccount: !!space.hasAccount, claim: space.claim || '' });
+  try { const st = store(env), tok = request ? getCookie(request, 'mm_s') : '', who = tok ? await st.whoami(tok) : null; space = await st.addRequest({ uid: who && who.role !== 'admin' ? who.id : null, ref, email, name, phone, lang: data.lang === 'fr' ? 'fr' : 'en', method, place, note, items }); } catch (e) { console.error('STORE_FAILED', String(e && e.message || e)); }
+  return json({ ok: true, ref, mailed, hasAccount: !!space.hasAccount, claim: space.claim || '', taken: !!space.taken });
 }
 
 async function handleReply(env, data) {
@@ -213,6 +213,17 @@ async function handlePortal(request, env, path, data, origin) {
     if (r.error) return json({ ok: false, error: r.error }, 400);
     return withSession(json({ ok: true }), r.session, 30);
   }
+  if (path === '/api/auth/signup') {
+    if (data.website) return json({ ok: true });
+    const email = oneLine(data.email, 254), name = oneLine(data.name, 100);
+    if (!name) return json({ ok: false, error: 'name' }, 400);
+    if (!isEmail(email)) return json({ ok: false, error: 'email' }, 400);
+    if (!okPw(data.password)) return json({ ok: false, error: 'password' }, 400);
+    const r = await S.signup({ email, password: data.password, name, phone: oneLine(data.phone, 40), lang: data.lang === 'fr' ? 'fr' : 'en', news: !!data.news });
+    if (r.error) return json({ ok: false, error: r.error }, 400);
+    await safeMail(env, { subject: 'New account · ' + name, body: name + ' (' + email + ') created an account on mtlmaison.ca.' + (data.news ? '\nThey want emails about new pieces.' : ''), replyTo: email });
+    return withSession(json({ ok: true }), r.session, 30);
+  }
   if (path === '/api/auth/forgot') {
     const email = oneLine(data.email, 254).toLowerCase();
     if (isEmail(email)) {
@@ -248,6 +259,7 @@ async function handlePortal(request, env, path, data, origin) {
   const me = await S.whoami(t);
   if (!me) return clearSession(json({ ok: false, error: 'signin' }, 401));
   if (path === '/api/me') { const d = await S.me(me.id); return json({ ok: true, ...d }); }
+  if (path === '/api/me/claim') { const r = await S.claimFor(me.id, oneLine(data.claim, 80)); return json(r.error ? { ok: false, error: r.error } : r, r.error ? 400 : 200); }
   if (path === '/api/me/update') { await S.updateMe(me.id, { name: oneLine(data.name, 100), phone: oneLine(data.phone, 40), lang: data.lang === 'fr' ? 'fr' : 'en', sizes: oneLine(data.sizes, 200), news: !!data.news }); return json({ ok: true }); }
   if (path === '/api/me/password') { if (!okPw(data.next)) return json({ ok: false, error: 'password' }, 400); const r = await S.changePw(me.id, String(data.current || ''), data.next); return json(r.error ? { ok: false, error: r.error } : { ok: true }, r.error ? 400 : 200); }
   if (path === '/api/me/delete') { await S.deleteMe(me.id); await safeMail(env, { subject: 'Account deleted · ' + me.email, body: me.email + ' deleted their client space. Their requests stay in your list without personal details.' }); return clearSession(json({ ok: true })); }
@@ -296,7 +308,7 @@ export default {
     try { data = await request.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400); }
     if (!data || typeof data !== 'object') return json({ ok: false, error: 'json' }, 400);
     try {
-      if (url.pathname === '/api/request') return await handleRequest(env, data);
+      if (url.pathname === '/api/request') return await handleRequest(env, data, request);
       if (url.pathname === '/api/reply') return await handleReply(env, data);
       if (/^\/api\/(auth|me|admin)(\/|$)/.test(url.pathname)) return await handlePortal(request, env, url.pathname, data, url.origin);
       return json({ ok: false, error: 'notfound' }, 404);

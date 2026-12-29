@@ -28,6 +28,7 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, uid INTEGER NOT NULL, ref TEXT DEFAULT '', sender TEXT NOT NULL, body TEXT NOT NULL, created INTEGER, seen INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS tokens (token TEXT PRIMARY KEY, kind TEXT NOT NULL, email TEXT DEFAULT '', uid INTEGER, ref TEXT DEFAULT '', exp INTEGER NOT NULL);
     `);
+    try { this.sql.exec('ALTER TABLE users ADD COLUMN verified INTEGER DEFAULT 1'); } catch (e) { /* already there */ }
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r[0] || null; }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
@@ -46,17 +47,37 @@ export class Store extends DurableObject {
   async addRequest(r) {
     this.cleanup();
     const email = r.email.toLowerCase();
-    const u = this.one('SELECT id, pw FROM users WHERE email = ?', email);
+    // signed in: the request joins that account. Signed out: only an account whose email is proven gets it.
+    const u = r.uid ? this.one('SELECT id, pw FROM users WHERE id = ?', r.uid) : this.one('SELECT id, pw FROM users WHERE email = ? AND verified = 1', email);
     const status = r.items.length && r.items.every((i) => i.special) ? 'searching' : 'new';
     this.sql.exec('INSERT INTO requests (ref, uid, email, name, phone, lang, method, place, note, items, status, history, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       r.ref, u ? u.id : null, email, r.name, r.phone, r.lang, r.method, r.place, r.note, JSON.stringify(r.items), status, JSON.stringify([{ s: 'new', t: now() }].concat(status === 'searching' ? [{ s: 'searching', t: now() }] : [])), now(), now());
     if (u && u.pw) return { hasAccount: true };
     const claim = token(24);
     this.sql.exec("INSERT INTO tokens (token, kind, email, ref, exp) VALUES (?, 'claim', ?, ?, ?)", claim, email, r.ref, now() + 14 * DAY);
-    return { hasAccount: false, claim };
+    return { hasAccount: false, claim, taken: !!(!r.uid && this.one('SELECT id FROM users WHERE email = ? AND pw IS NOT NULL', email)) };
   }
 
   // ---------- accounts ----------
+  async signup({ email, password, name, phone, lang, news }) {
+    this.cleanup();
+    const mail = String(email || '').toLowerCase();
+    if (this.one('SELECT id FROM users WHERE email = ?', mail)) return { error: 'exists' };
+    const h = await hashPw(password);
+    this.sql.exec('INSERT INTO users (email, name, phone, lang, pw, salt, news, verified, created) VALUES (?,?,?,?,?,?,?,0,?)', mail, name || '', phone || '', lang || 'en', h.hash, h.salt, news ? 1 : 0, now());
+    const u = this.one('SELECT id FROM users WHERE email = ?', mail);
+    return { session: this.newSession(u.id, true) };
+  }
+  // link a request to the signed-in account, with the claim token from its confirmation screen
+  claimFor(uid, claim) {
+    const tk = this.one("SELECT * FROM tokens WHERE token = ? AND kind = 'claim' AND exp > ?", String(claim || ''), now()); if (!tk) return { error: 'expired' };
+    const u = this.one('SELECT email FROM users WHERE id = ?', uid); if (!u) return { error: 'expired' };
+    if (u.email !== tk.email) return { error: 'nomatch' };
+    this.sql.exec('UPDATE requests SET uid = ? WHERE ref = ? AND uid IS NULL', uid, tk.ref);
+    this.sql.exec('UPDATE users SET verified = 1 WHERE id = ?', uid);
+    this.sql.exec('DELETE FROM tokens WHERE token = ?', claim);
+    return { ok: true, ref: tk.ref };
+  }
   async createSpace({ claim, ref, email, password, name, lang }) {
     let mail = '', viaRef = '';
     if (claim) { const t = this.one("SELECT * FROM tokens WHERE token = ? AND kind = 'claim' AND exp > ?", claim, now()); if (!t) return { error: 'expired' }; mail = t.email; }
@@ -67,13 +88,14 @@ export class Store extends DurableObject {
     }
     let u = this.one('SELECT * FROM users WHERE email = ?', mail);
     if (u && u.pw) return { error: 'exists' };
+    if (u) this.sql.exec('UPDATE users SET verified = 1 WHERE id = ?', u.id);
     const h = await hashPw(password);
     if (!u) {
       const last = this.one('SELECT name, phone, lang FROM requests WHERE email = ? ORDER BY created DESC LIMIT 1', mail) || {};
       this.sql.exec('INSERT INTO users (email, name, phone, lang, pw, salt, created) VALUES (?,?,?,?,?,?,?)', mail, name || last.name || '', last.phone || '', lang || last.lang || 'en', h.hash, h.salt, now());
       u = this.one('SELECT * FROM users WHERE email = ?', mail);
     } else this.sql.exec('UPDATE users SET pw = ?, salt = ? WHERE id = ?', h.hash, h.salt, u.id);
-    this.sql.exec('UPDATE requests SET uid = ? WHERE email = ?', u.id, mail);
+    this.sql.exec('UPDATE requests SET uid = ? WHERE email = ? AND uid IS NULL', u.id, mail);
     if (claim) this.sql.exec('DELETE FROM tokens WHERE token = ?', claim);
     return { session: this.newSession(u.id, true), viaRef };
   }
