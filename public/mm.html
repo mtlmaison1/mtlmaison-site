@@ -26,13 +26,11 @@ h1{margin:14px 0 0;line-height:0}
 .site em{display:block;margin-top:8px;font-style:normal;font-size:17px}
 .site i{display:inline-block;margin-top:20px;padding:12px 26px;border-radius:4px;background:var(--linen);color:var(--espresso);font-style:normal;font-weight:500;font-size:17px}
 .site:hover{background:var(--espresso)}
-.also{margin:30px 0 12px;text-align:center;color:var(--choc);font-size:16px}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-li{flex:1 0 30%}
-.mail{margin:14px 0 0;text-align:center}.mail a{display:inline-block;padding:11px 8px;color:var(--choc)}
-li a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:78px;border:1.5px solid var(--choc);border-radius:6px;color:var(--espresso);text-decoration:none;font-size:15px}
-li a:hover{background:var(--espresso);border-color:var(--espresso);color:var(--linen)}
-li svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.also{margin:34px 0 20px;text-align:center;font:400 30px/1.1 'Italiana',serif}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 24px}
+li a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--choc);color:var(--linen)}
+li a:hover{background:var(--espresso)}
+li svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--caramel);outline-offset:3px}
 [data-l=fr] .en,[data-l=en] .fr{display:none}
 </style>
@@ -50,9 +48,8 @@ li svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;str
 <em><span class="fr">Vêtements, sacs, souliers et accessoires</span><span class="en">Clothes, bags, shoes and accessories</span></em>
 <i><span class="fr">Visiter le site</span><span class="en">Visit the website</span></i>
 </a>
-<p class="also"><span class="fr">Suivez-nous</span><span class="en">Follow us</span></p>
+<p class="also">@mtlmaison</p>
 <ul id="links"></ul>
-<p class="mail"><a href="mailto:hello@mtlmaison.ca">hello@mtlmaison.ca</a></p>
 </main>
 <script>
 // To add a channel, paste its address between the quotes. Empty ones stay hidden.
@@ -60,7 +57,8 @@ var LINKS={
   whatsapp:'',
   instagram:'https://instagram.com/mtlmaison',
   telegram:'',
-  tiktok:'https://tiktok.com/@mtlmaison'
+  tiktok:'https://tiktok.com/@mtlmaison',
+  email:'mailto:hello@mtlmaison.ca'
 };
 var INFO={
   whatsapp:['WhatsApp','WhatsApp','<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8Z"/><path d="M9 9.2c.3 2.4 2.4 4.5 5 5.4l1.2-1.4-1.9-1-.8.6c-.9-.4-1.6-1.2-2-2l.6-.8-1-1.9Z"/>'],
@@ -71,7 +69,7 @@ var INFO={
 };
 document.getElementById('links').innerHTML=Object.keys(LINKS).filter(function(k){return LINKS[k]}).map(function(k){
   var i=INFO[k];
-  return '<li><a href="'+LINKS[k]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+i[2]+'</svg><span class="fr">'+i[0]+'</span><span class="en">'+i[1]+'</span></a></li>';
+  return '<li><a aria-label="'+i[0]+'" href="'+LINKS[k]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+i[2]+'</svg></a></li>';
 }).join('');
 var B=document.querySelector('.lang');
 B.onclick=function(){var en=document.body.dataset.l==='fr';document.body.dataset.l=document.documentElement.lang=en?'en':'fr';B.textContent=en?'FR':'EN';B.setAttribute('aria-label',en?'Passer en français':'Switch to English')};
